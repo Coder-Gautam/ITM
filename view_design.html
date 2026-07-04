@@ -1,0 +1,4675 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Taluka's Tents - Leading luxury tent manufacturer in Jaipur, Rajasthan. Expertly crafted tents for weddings, events, glamping, and resorts.">
+  <title>Taluka's | Leading Luxury Tent Manufacturer in Jaipur, Rajasthan</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet">
+
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* ----------------------------------------------------
+       DESIGN SYSTEM & VARIABLES
+       ---------------------------------------------------- */
+    :root {
+      --gold-primary: #CBAA6A;
+      --gold-dark: #bfa27a;
+      --gold-light: #dfcaa8;
+      --gold-bg: rgba(197, 168, 128, 0.1);
+      --navy-deep: #12142B;
+      --navy-light: #161e31;
+      --text-dark: #18171C;
+      --text-light: #f8fafc;
+      --text-muted: #18171C;
+      --bg-white: #ffffff;
+      --bg-cream: #faf9f6;
+      --bg-gray: #f1f5f9;
+      --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      --shadow-sm: 0 4px 6px -1px rgb(0 0 0 / 0.05);
+      --shadow-md: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+      --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.05), 0 8px 10px -6px rgb(0 0 0 / 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      color: var(--text-dark);
+      background-color: var(--bg-white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    .serif-font {
+      font-family: 'Lora', serif;
+      font-weight: 600;
+      color: var(--navy-deep);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: var(--transition);
+    }
+
+    img,
+    video {
+      max-width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* ----------------------------------------------------
+       REUSABLE UTILITIES
+       ---------------------------------------------------- */
+    .section {
+      padding: 100px 5% 80px 5%;
+      position: relative;
+    }
+
+    .section-offset {
+      background-color: var(--bg-cream);
+    }
+
+    .section-dark {
+      background-color: var(--navy-deep);
+      color: var(--text-light);
+    }
+
+    .tagline {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--gold-primary);
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+    .heading-lg {
+      font-size: 2.75rem;
+      line-height: 1.2;
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    .heading-md {
+      font-size: 2.25rem;
+      line-height: 1.3;
+      margin-bottom: 20px;
+    }
+
+    .text-desc {
+      color: #fff;
+      font-size: 1.05rem;
+      max-width: 750px;
+      margin-bottom: 40px;
+    }
+
+    .section-dark .text-desc {
+      color: #94a3b8;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 28px;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .btn-gold {
+      background-color: var(--gold-primary);
+      color: var(--bg-white);
+    }
+
+    .btn-gold:hover {
+      background-color: var(--gold-dark);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(197, 168, 128, 0.25);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border-color: var(--gold-primary);
+      color: var(--gold-primary);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--gold-primary);
+      color: var(--bg-white);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(197, 168, 128, 0.15);
+    }
+
+    .btn-white {
+      background-color: var(--bg-white);
+      color: var(--navy-deep);
+    }
+
+    .btn-white:hover {
+      background-color: var(--gold-primary);
+      color: var(--bg-white);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(255, 255, 255, 0.15);
+    }
+
+    .btn-dark {
+      background-color: var(--navy-deep);
+      color: var(--bg-white);
+    }
+
+    .btn-dark:hover {
+      background-color: var(--gold-primary);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(14, 19, 31, 0.25);
+    }
+
+    /* Chevron & Arrows */
+    .arrow-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      background-color: var(--bg-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .arrow-btn:hover {
+      background-color: var(--gold-primary);
+      color: var(--bg-white);
+      border-color: var(--gold-primary);
+    }
+
+    /* ----------------------------------------------------
+       HEADER / NAVIGATION
+       ---------------------------------------------------- */
+    .header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 24px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.6) 50%, rgba(255, 255, 255, 0) 100%);
+      transition: var(--transition);
+    }
+
+    .header.sticky {
+      position: fixed;
+      background: rgba(255, 255, 255, 0.98);
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(10px);
+      padding: 12px 5%;
+      animation: slideDown 0.4s ease-out;
+    }
+
+    .header.sticky .nav-link {
+      color: var(--navy-deep);
+    }
+
+    .header.sticky .nav-link i {
+      color: var(--gold-primary);
+    }
+
+    @keyframes slideDown {
+      from {
+        transform: translateY(-100%);
+      }
+
+      to {
+        transform: translateY(0);
+      }
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 35px;
+    }
+
+    .logo-container {
+      flex-shrink: 0;
+      background: #ffffff;
+      border: 1px solid var(--gold-primary);
+      border-radius: 40px;
+      padding: 8px 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      transition: var(--transition);
+    }
+
+    .logo-container:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(197, 168, 128, 0.15);
+    }
+
+    .logo-img {
+      height: 42px;
+      width: auto;
+      object-fit: contain;
+      transition: var(--transition);
+      display: block;
+    }
+
+    .header.sticky .logo-container {
+      padding: 6px 20px;
+    }
+
+    .header.sticky .logo-img {
+      height: 36px;
+    }
+
+    .nav-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-dark);
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 0;
+    }
+
+    .nav-link i {
+      font-size: 0.75rem;
+      color: rgba(30, 41, 59, 0.7);
+      transition: var(--transition);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background-color: var(--gold-primary);
+      transition: var(--transition);
+      transform: translateX(-50%);
+    }
+
+    .nav-link:hover {
+      color: var(--gold-primary);
+    }
+
+    .nav-link:hover i {
+      transform: translateY(2px);
+      color: var(--gold-primary);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Hamburger Menu for Mobile */
+    .mobile-toggle {
+      display: none;
+      color: var(--text-dark);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .header.sticky .mobile-toggle {
+      color: var(--navy-deep);
+    }
+
+    /* ----------------------------------------------------
+       HERO BANNER (SLIDER)
+       ---------------------------------------------------- */
+    .hero-slider {
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 1s ease-in-out, visibility 1s ease-in-out;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .slide::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.15) 0%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.65) 100%);
+      pointer-events: none;
+    }
+
+    .hero-bottom-bar {
+      position: absolute;
+      bottom: 50px;
+      left: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4%;
+      z-index: 10;
+      color: var(--text-light);
+      box-sizing: border-box;
+    }
+
+    .hero-bottom-content {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      margin: 0 30px;
+    }
+
+    .hero-text-block {
+      text-align: left;
+      max-width: 60%;
+    }
+
+    .hero-title-main {
+      font-family: 'Lora', serif;
+      font-size: 2.1rem;
+      font-weight: 500;
+      color: #ffffff;
+      letter-spacing: 1px;
+      line-height: 1.2;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    .hero-desc-sub {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.95);
+      font-weight: 300;
+      line-height: 1.4;
+      animation: fadeInUp 1.2s ease-out;
+    }
+
+    .hero-buttons-block {
+      display: flex;
+      gap: 15px;
+      flex-shrink: 0;
+      animation: fadeInUp 1.4s ease-out;
+    }
+
+    .hero-btn-contact {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 28px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      background-color: transparent;
+      color: #ffffff;
+      border: 1px solid #ffffff;
+      border-radius: 0px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .hero-btn-contact:hover {
+      background-color: #ffffff;
+      color: var(--navy-deep);
+      transform: translateY(-2px);
+    }
+
+    .hero-btn-quote {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 28px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      background-color: var(--gold-primary);
+      color: #ffffff;
+      border: 1px solid var(--gold-primary);
+      border-radius: 0px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .hero-btn-quote:hover {
+      background-color: var(--gold-dark);
+      border-color: var(--gold-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(197, 168, 128, 0.3);
+    }
+
+    .hero-arrow-btn {
+      color: #ffffff;
+      font-size: 2.2rem;
+      cursor: pointer;
+      transition: var(--transition);
+      opacity: 0.7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      z-index: 10;
+      width: 40px;
+      height: 40px;
+    }
+
+    .hero-arrow-btn:hover {
+      opacity: 1;
+      color: var(--gold-primary);
+      transform: scale(1.15);
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ----------------------------------------------------
+       PARTNERS / CLIENT LOGOS (CSS INFINITE AUTO-CAROUSEL)
+       ---------------------------------------------------- */
+    .partners-section {
+      background-color: var(--bg-white);
+      padding: 0;
+      border-bottom: 1px solid #e2e8f0;
+      border-top: 1px solid #e2e8f0;
+      overflow: hidden;
+      position: relative;
+      width: 100%;
+    }
+
+    .partners-carousel-track {
+      display: flex;
+      width: max-content;
+    }
+
+    .partners-slide-wrapper {
+      display: flex;
+      flex-shrink: 0;
+      animation: logoMarquee 25s linear infinite;
+    }
+
+    .partners-carousel-track:hover .partners-slide-wrapper {
+      animation-play-state: paused;
+    }
+
+    .partner-panel {
+      width: 250px;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid #e2e8f0;
+      box-sizing: border-box;
+      padding: 20px;
+      background-color: var(--bg-white);
+    }
+
+    .partner-logo {
+      max-height: 80px;
+      max-width: 80%;
+      height: auto;
+      width: auto;
+      object-fit: contain;
+      filter: none;
+      opacity: 1;
+      transition: transform 0.3s ease;
+    }
+
+    .partner-panel:hover .partner-logo {
+      transform: scale(1.08);
+    }
+
+    @keyframes logoMarquee {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-100%);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .partner-panel {
+        width: 180px;
+        height: 90px;
+        padding: 15px;
+      }
+
+      .partner-logo {
+        max-height: 38px;
+      }
+    }
+
+    /* ----------------------------------------------------
+       ABOUT US (REDESIGNED FIGMA LAYOUT)
+       ---------------------------------------------------- */
+    .about-container {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 80px;
+      align-items: start;
+      max-width: 1440px;
+      margin: auto;
+    }
+
+    .about-left {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .tagline-blue {
+      color: #404093 !important;
+      font-size: 18px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .serif-all-caps {
+      font-family: 'Lora', serif;
+      font-size: 42px;
+      font-weight: 400;
+      line-height: 1.25;
+      text-transform: uppercase;
+      color: var(--navy-deep);
+    }
+
+    .about-img {
+      width: 100%;
+      max-height: 550px;
+      margin-top: 10px;
+      box-shadow: var(--shadow-md);
+      object-fit: cover;
+      max-width: 500px;
+    }
+
+    .about-right {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .about-p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 24px;
+      margin-bottom: 30px;
+    }
+
+    .features-title-blue {
+      font-size: 18px;
+      font-weight: 700;
+      color: #404093;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+      font-family: 'Bricolage Grotesque', sans-serif;
+    }
+
+    .features-list-bullets {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px 30px;
+      list-style-type: disc;
+      padding-left: 20px;
+      margin-bottom: 40px;
+    }
+
+    .features-list-bullets li {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 14px;
+      color: var(--text-dark);
+      line-height: 1.5;
+    }
+
+    .about-divider {
+      border: none;
+      border-top: 1px solid #e2e8f0;
+      margin-bottom: 40px;
+      width: 100%;
+    }
+
+    .about-stats-row {
+      display: grid;
+      grid-template-columns: repeat(2, 2fr);
+      gap: 20px;
+      margin-bottom: 40px;
+      max-width: 60%;
+    }
+
+    .about-stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .about-stat-num {
+      font-family: 'Lora', serif;
+      font-size: 64px;
+      font-weight: 600;
+      color: var(--navy-deep);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    /* Rolling Counter styles */
+    .rolling-counter {
+      display: inline-flex;
+      align-items: flex-end;
+      line-height: 1;
+      height: 1.1em;
+      overflow: hidden;
+      vertical-align: bottom;
+    }
+
+    .digit-col {
+      display: inline-flex;
+      flex-direction: column;
+      height: 1.1em;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .digit-reel {
+      display: flex;
+      flex-direction: column;
+      transition: transform 2.5s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(0);
+    }
+
+    .digit-reel span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 1.1em;
+      width: 100%;
+      font-family: 'Lora', serif;
+      font-weight: 600;
+    }
+
+    .counter-suffix {
+      font-family: 'Lora', serif;
+      font-weight: 600;
+      line-height: 1.1em;
+      display: inline-block;
+    }
+
+    .about-stat-lbl {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 18px;
+      color: var(--text-dark);
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    .about-btn-wrapper {
+      margin-top: 10px;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    @media (max-width: 768px) {
+      .serif-all-caps {
+        font-size: 2rem;
+      }
+
+      .features-list-bullets {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .about-stats-row {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px 20px;
+      }
+
+      .about-stat-num {
+        font-size: 2.2rem;
+      }
+    }
+
+    /* ----------------------------------------------------
+       TENT CATEGORIES (REDESIGNED CAROUSEL SLIDER)
+       ---------------------------------------------------- */
+    .categories-carousel-container {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 50px;
+    }
+
+    /* Side Masks */
+    .carousel-mask {
+      position: absolute;
+      top: 0;
+      height: 100%;
+      width: 8vw;
+      z-index: 10;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .mask-left {
+      left: 0;
+      background: linear-gradient(to right, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 100%);
+    }
+
+    .mask-right {
+      right: 0;
+      background: linear-gradient(to left, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 100%);
+    }
+
+    .categories-carousel-track {
+      display: flex;
+      gap: 0;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      width: max-content;
+      transform: translateX(8vw);
+      /* Desktop offset */
+    }
+
+    .category-panel {
+      width: 28vw;
+      /* Desktop card width */
+      height: 520px;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .category-panel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .category-panel .category-overlay {
+      position: absolute;
+      bottom: -300px;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.5) 60%, rgba(0, 0, 0, 0) 100%);
+      padding: 30px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      z-index: 5;
+      opacity: 1;
+      transition: all 0.4s ease-in-out;
+    }
+
+    .category-panel:hover .category-overlay,
+    .category-panel.active .category-overlay {
+      opacity: 1;
+      bottom: 0 !important;
+    }
+
+    .category-overlay h3 {
+      font-family: 'Lora', serif;
+      font-size: 1.6rem;
+      font-weight: 500;
+      color: #ffffff;
+      margin-bottom: 12px;
+      text-transform: none;
+    }
+
+    .category-overlay p {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.95);
+      line-height: 1.4;
+      font-weight: 300;
+    }
+
+    .carousel-nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      margin-top: 30px;
+    }
+
+    .carousel-chevron {
+      color: var(--gold-primary);
+      font-size: 2.2rem;
+      cursor: pointer;
+      opacity: 0.7;
+      transition: var(--transition);
+      user-select: none;
+    }
+
+    .carousel-chevron:hover {
+      opacity: 1;
+      color: var(--gold-dark);
+      transform: scale(1.15);
+    }
+
+    @media (max-width: 992px) {
+      .carousel-mask {
+        display: none;
+      }
+
+      .category-panel {
+        width: 100vw;
+        height: 420px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .category-panel {
+        width: 100vw;
+        height: 380px;
+      }
+
+      .carousel-chevron {
+        font-size: 1.8rem;
+      }
+    }
+
+    /* ----------------------------------------------------
+       CUSTOMIZATION SECTION (REDESIGNED FIGMA LAYOUT)
+       ---------------------------------------------------- */
+    .customization-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 620px;
+      width: 100%;
+      background-color: #332815;
+      /* Deep chocolate golden-brown */
+      padding: 0 !important;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    .custom-visual-new {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .custom-visual-new img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .custom-content-new {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 10%;
+      color: #ffffff;
+      box-sizing: border-box;
+    }
+
+    .custom-content-new .tagline-custom {
+      color: var(--gold-primary);
+      font-size: 18px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 25px;
+      font-family: 'Bricolage Grotesque', sans-serif;
+    }
+
+    .custom-content-new h2 {
+      font-family: 'Lora', serif;
+      font-size: 3rem;
+      font-weight: 500;
+      line-height: 1.25;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin-bottom: 30px;
+    }
+
+    .custom-content-new p {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.6;
+      margin-bottom: 40px;
+      font-weight: 300;
+    }
+
+    .custom-btn-new {
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 18px 36px;
+      align-self: flex-start;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .custom-btn-new:hover {
+      background-color: var(--gold-primary);
+      border-color: var(--gold-primary);
+      color: var(--navy-deep);
+    }
+
+    @media (max-width: 992px) {
+      .customization-section {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .custom-visual-new {
+        height: 450px;
+      }
+
+      .custom-content-new {
+        padding: 60px 8%;
+      }
+
+      .custom-content-new h2 {
+        font-size: 2.2rem;
+      }
+    }
+
+    /* ----------------------------------------------------
+       ACCESSORIES SECTION (REDESIGNED FIGMA LAYOUT)
+       ---------------------------------------------------- */
+    .accessories-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .accessories-header {
+      text-align: center;
+      margin-bottom: 60px;
+      padding: 0 5%;
+    }
+
+    .accessories-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      margin-bottom: 50px;
+    }
+
+    .accessory-card {
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .accessory-img-box {
+      width: 100%;
+      height: 380px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--gold-primary);
+      box-sizing: border-box;
+    }
+
+    .accessory-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .accessory-img-box:hover img {
+      transform: scale(1.2);
+    }
+
+    .accessory-hover-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+    }
+
+    .accessory-img-box:hover .accessory-hover-overlay {
+      opacity: 1;
+    }
+
+    .hover-view-all {
+      background-color: #D0C09E;
+      color: var(--navy-deep);
+      border: none;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      padding: 16px 48px;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition);
+      border-radius: 0;
+    }
+
+    .hover-view-all:hover {
+      background-color: var(--gold-dark);
+      transform: scale(1.05);
+    }
+
+    .accessory-label {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-dark);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 15px;
+      text-align: left;
+    }
+
+    @media (max-width: 992px) {
+      .accessories-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+      }
+
+      .accessory-img-box {
+        height: 300px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .accessories-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .accessory-img-box {
+        height: 340px;
+      }
+    }
+
+    /* ----------------------------------------------------
+       CRAFTSMANSHIP
+       ---------------------------------------------------- */
+    .crafts-container {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      min-height: 680px;
+      border-radius: 0;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .crafts-left {
+      background-color: var(--navy-deep);
+      padding: 80px 10% 80px 11%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .crafts-right {
+      position: relative;
+    }
+
+    .crafts-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ----------------------------------------------------
+       BEFORE / AFTER (INSTALLATION)
+       ---------------------------------------------------- */
+    .installation-header {
+      text-align: center;
+      margin-bottom: 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .ba-display-area {
+      position: relative;
+      height: 600px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      --slider-pos: 50%;
+    }
+
+    .ba-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ba-image-before {
+      z-index: 2;
+      clip-path: polygon(0 0, var(--slider-pos, 50%) 0, var(--slider-pos, 50%) 100%, 0 100%);
+    }
+
+    .ba-image-after {
+      z-index: 1;
+    }
+
+    /* Range input for sliding */
+    .ba-slider-input {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 10;
+      margin: 0;
+      padding: 0;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    /* Vertical line handle */
+    .ba-slider-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--slider-pos, 50%);
+      width: 3px;
+      background-color: #ffffff;
+      z-index: 8;
+      transform: translateX(-50%);
+      pointer-events: none;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Circle button */
+    .ba-slider-button {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 46px;
+      height: 46px;
+      background-color: #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy-deep);
+      font-size: 14px;
+      pointer-events: none;
+      border: 2px solid var(--gold-primary);
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+      gap: 3px;
+    }
+
+    .ba-slider-input:hover~.ba-slider-handle .ba-slider-button,
+    .ba-slider-input:active~.ba-slider-handle .ba-slider-button {
+      transform: translate(-50%, -50%) scale(1.1);
+      background-color: var(--gold-primary);
+      color: #ffffff;
+    }
+
+    /* Labels */
+    .ba-label {
+      position: absolute;
+      top: 0;
+      padding: 8px 18px;
+      background-color: #F8F8F8;
+      color: #575757;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      z-index: 7;
+      pointer-events: none;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      transition: opacity 0.3s ease;
+      box-shadow: 0px 4px 6px -1px #0000001A;
+    }
+
+    .ba-label-before {
+      left: 25%;
+      transform: translateX(-50%);
+    }
+
+    .ba-label-after {
+      right: 25%;
+      transform: translateX(50%);
+    }
+
+    .ba-slider-input:active~.ba-label {
+      opacity: 0.2;
+    }
+
+    /* Full-Width Installation CTA Banner */
+    .installation-cta-banner {
+      width: 100%;
+      background-color: var(--navy-deep);
+      position: relative;
+      overflow: hidden;
+      padding: 60px 0;
+      border-top: 1px solid rgba(197, 168, 128, 0.2);
+      border-bottom: 1px solid rgba(197, 168, 128, 0.2);
+    }
+
+    .installation-cta-content {
+      margin: 0 auto;
+      width: 100%;
+      padding: 0 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      box-sizing: border-box;
+      background-color: #12142B;
+    }
+
+    .installation-cta-text {
+      max-width: 800px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      z-index: 2;
+      padding: 1rem 0;
+    }
+
+    .installation-cta-title {
+      font-size: 26px;
+      font-family: 'Lora', serif;
+      font-weight: 500;
+      color: var(--text-light);
+      margin: 0;
+    }
+
+    .installation-cta-desc {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.7);
+      font-weight: 300;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .installation-cta-link {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gold-primary);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+      align-self: flex-start;
+      transition: var(--transition);
+    }
+
+    .installation-cta-link:hover {
+      color: var(--text-light);
+      border-color: var(--gold-primary);
+      transform: translateX(5px);
+    }
+
+    .installation-cta-graphic {
+      position: absolute;
+      right: 5%;
+      bottom: 0;
+      height: 100%;
+      max-height: 220px;
+      z-index: 1;
+      pointer-events: none;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    /* ----------------------------------------------------
+       LOCATIONS (WORLD MAP)
+       ---------------------------------------------------- */
+    .locations-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .map-wrapper {
+      position: relative;
+      background-color: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 0;
+      width: 100%;
+      max-width: 999px;
+      margin: 0 auto;
+    }
+
+    .map-img {
+      width: 100%;
+      height: auto;
+      opacity: 1;
+      display: block;
+      margin: auto;
+    }
+
+    /* Location Map Markers */
+    .map-marker {
+      position: absolute;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transform: translate(-50%, -10.5px);
+    }
+
+    .marker-dot {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background-color: #ffb300;
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 15px rgba(255, 179, 0, 0.8), 0 0 0 6px rgba(255, 179, 0, 0.25);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .marker-dot::after {
+      content: '';
+      position: absolute;
+      top: -15px;
+      left: -15px;
+      right: -15px;
+      bottom: -15px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 179, 0, 0.8) 0%, rgba(255, 179, 0, 0) 70%);
+      animation: pulseHotspot 2s infinite ease-in-out;
+      opacity: 1;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    @keyframes pulseHotspot {
+      0% {
+        transform: scale(0.8);
+        opacity: 0.4;
+      }
+
+      50% {
+        transform: scale(1.4);
+        opacity: 0.9;
+      }
+
+      100% {
+        transform: scale(0.8);
+        opacity: 0.4;
+      }
+    }
+
+    .map-marker:hover .marker-dot {
+      transform: scale(1.15);
+      background-color: var(--gold-primary);
+      box-shadow: 0 0 20px rgba(255, 179, 0, 1), 0 0 0 8px rgba(255, 179, 0, 0.35);
+    }
+
+    .marker-label {
+      background-color: var(--gold-dark);
+      padding: 5px 14px;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: var(--transition);
+    }
+
+    .map-marker:hover .marker-label {
+      background-color: var(--navy-deep);
+      transform: translateY(-2px);
+    }
+
+    /* Geographic positions mapped precisely relative to 999px map width */
+    .m-canada {
+      top: 30%;
+      left: 22%;
+    }
+
+    .m-usa {
+      top: 46%;
+      left: 24%;
+    }
+
+    .m-uk {
+      top: 31%;
+      left: 45%;
+    }
+
+    .m-france {
+      top: 36%;
+      left: 48%;
+    }
+
+    .m-uae {
+      top: 51%;
+      left: 59.5%;
+    }
+
+    .m-australia {
+      top: 76.5%;
+      left: 82.5%;
+    }
+
+    @media (max-width: 768px) {
+      .marker-label {
+        font-size: 0.55rem;
+        padding: 3px 8px;
+      }
+
+      .marker-dot {
+        width: 10px;
+        height: 10px;
+        border-width: 2px;
+      }
+
+      .map-marker {
+        gap: 4px;
+        transform: translate(-50%, -7px);
+      }
+
+      .marker-dot::after {
+        top: -10px;
+        left: -10px;
+        right: -10px;
+        bottom: -10px;
+      }
+    }
+
+    /* Floating Badges Bottom Right */
+    .map-floating-badges {
+      position: absolute;
+      right: -60px;
+      bottom: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 5;
+    }
+
+    .loc-badge-floating {
+      background-color: var(--bg-white);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 30px;
+      padding: 10px 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+      transition: var(--transition);
+      text-align: left;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-dark);
+      width: fit-content;
+      align-self: flex-end;
+    }
+
+    .loc-badge-floating:hover {
+      border-color: var(--gold-primary);
+      background-color: var(--bg-cream);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(197, 168, 128, 0.2);
+    }
+
+    .loc-badge-floating i {
+      color: var(--gold-primary);
+      font-size: 0.75rem;
+      transition: var(--transition);
+    }
+
+    .loc-badge-floating:hover i {
+      transform: translateX(3px);
+    }
+
+    @media (max-width: 768px) {
+      .map-floating-badges {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        margin-top: 30px;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+        gap: 10px;
+      }
+
+      .loc-badge-floating {
+        align-self: center;
+      }
+    }
+
+    /* ----------------------------------------------------
+       TESTIMONIALS (REDESIGNED)
+       ---------------------------------------------------- */
+    .testimonials-section {
+      background-color: #f2f1ef;
+      padding: 100px 5%;
+    }
+
+    .testimonials-header {
+      text-align: center;
+      margin-bottom: 70px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Cards row */
+    .testi-cards-row {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+      overflow: hidden;
+      margin: 0 auto;
+      height: 380px;
+    }
+
+    /* Google Rating Card */
+    .testi-google-card {
+      flex: 0 0 240px;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.07);
+      border-radius: 0;
+      padding: 48px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .testi-rating-num {
+      font-size: 5.5rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      letter-spacing: -2px;
+    }
+
+    .testi-stars {
+      color: #f59e0b;
+      font-size: 1.4rem;
+      display: flex;
+      gap: 4px;
+      margin: 4px 0;
+    }
+
+    .testi-rating-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      margin-top: 4px;
+    }
+
+    .testi-google-logo {
+      margin-top: 24px;
+      height: 30px;
+      width: auto;
+    }
+
+    /* Active Review Card */
+    .testi-review-card {
+      flex: 1 1 auto;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.07);
+      border-left: none;
+      border-radius: 0;
+      position: relative;
+      overflow: hidden;
+      height: 100%;
+    }
+
+    .testi-slide-inner {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: row;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(30px);
+      transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s ease;
+    }
+
+    .testi-slide-inner.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0);
+    }
+
+    /* Narrow left column: counter + arrows */
+    .testi-slide-left {
+      flex: 0 0 130px;
+      padding: 44px 30px 40px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Wide right column: review text + author */
+    .testi-slide-right {
+      flex: 1;
+      padding: 44px 44px 40px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .testi-counter {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-dark);
+      letter-spacing: 0.5px;
+    }
+
+    .testi-counter span {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .testi-review-text {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--text-dark);
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 400;
+    }
+
+    .testi-author-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .testi-reviewer-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      margin-bottom: 4px;
+    }
+
+    .testi-reviewer-role {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .testi-nav-btns {
+      display: flex;
+      gap: 10px;
+    }
+
+    .testi-arrow {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-dark);
+      font-size: 0.85rem;
+      transition: var(--transition);
+    }
+
+    .testi-arrow:hover {
+      border-color: var(--text-dark);
+      background-color: var(--text-dark);
+      color: #fff;
+    }
+
+    /* Peek Card (next review, partially visible, faded) */
+    .testi-peek-card {
+      flex: 0 0 150px;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.07);
+      border-left: none;
+      border-radius: 0;
+      padding: 48px 20px 40px 20px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      justify-content: space-between;
+    }
+
+    .testi-peek-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(to right, rgba(242, 241, 239, 0) 0%, rgba(242, 241, 239, 0.6) 30%, #f2f1ef 100%);
+      pointer-events: none;
+    }
+
+    .testi-peek-counter {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 28px;
+    }
+
+    .testi-peek-text {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: var(--text-dark);
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 400;
+      overflow: hidden;
+      width: 450px;
+    }
+
+    .testi-peek-name {
+      margin-top: auto;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      width: 150px;
+    }
+
+    .testi-peek-role {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      width: 200px;
+    }
+
+    /* ----------------------------------------------------
+       USP (THE DIFFERENCE BEHIND EVERY TENT)
+       ---------------------------------------------------- */
+    .usp-header {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .usp-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+
+    .usp-card {
+      padding: 40px 30px;
+      text-align: center;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    /* Thin vertical divider between columns, not after last card in a row */
+    .usp-card:not(:nth-child(4n)):before {
+      content: '';
+      width: 1px;
+      height: 30%;
+      background: #ccc;
+      display: block;
+      position: absolute;
+      right: 0;
+      top: 35%;
+    }
+
+    /* Horizontal divider between rows */
+
+    .usp-card:hover {
+      background-color: var(--bg-cream);
+    }
+
+    .usp-icon-wrapper {
+      width: 70px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 28px auto;
+      transition: var(--transition);
+    }
+
+    .usp-icon-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: var(--transition);
+    }
+
+    .usp-card-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 14px;
+    }
+
+    .usp-card-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      font-family: 'Bricolage Grotesque', sans-serif;
+    }
+
+    /* ----------------------------------------------------
+       OUR BLOGS
+       ---------------------------------------------------- */
+    .blog-header {
+      text-align: center;
+      margin-bottom: 70px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .blog-header h2 {
+      font-size: 2.8rem;
+      font-family: 'Lora', serif;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--navy-deep);
+      line-height: 1.25;
+      margin-top: 10px;
+      margin-bottom: 20px;
+      letter-spacing: -0.5px;
+    }
+
+    .blog-carousel-container {
+      overflow: hidden;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .blog-track {
+      display: flex;
+      gap: 30px;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Flip Card Wrapper */
+    .blog-card-wrapper {
+      flex: 0 0 calc(33.333% - 20px);
+      /* 3 cards visible on desktop */
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      text-align: left;
+      box-sizing: border-box;
+    }
+
+    /* The flip container */
+    .blog-card-flip {
+      perspective: 1000px;
+      width: 100%;
+      height: 480px;
+      /* Tall portrait height */
+      cursor: pointer;
+    }
+
+    /* The inner box that rotates */
+    .blog-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+
+    /* Hover flips right to left */
+    .blog-card-wrapper:hover .blog-card-inner {
+      transform: rotateY(-180deg);
+    }
+
+    /* Front & Back sides */
+    .blog-card-front,
+    .blog-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      box-sizing: border-box;
+    }
+
+    /* Front Side (Image) */
+    .blog-card-front {
+      background-color: #fff;
+    }
+
+    .blog-card-front img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Back Side (Beige/Cream Description) */
+    .blog-card-back {
+      background-color: #f7f3e8;
+      /* Warm beige */
+      transform: rotateY(-180deg);
+      padding: 40px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+    }
+
+    .blog-back-text {
+      font-size: 14px;
+      line-height: 1.8;
+      color: #555555;
+      font-family: 'Bricolage Grotesque', sans-serif;
+    }
+
+    .blog-story-btn {
+      align-self: flex-start;
+      background-color: var(--gold-primary);
+      color: #ffffff;
+      padding: 12px 28px;
+      font-size: 18px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: 'Bricolage Grotesque', sans-serif;
+    }
+
+    .blog-story-btn:hover {
+      background-color: var(--navy-deep);
+    }
+
+    /* Static Title Below Card */
+    .blog-title-under {
+      font-size: 1.25rem;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 500;
+      color: var(--text-dark);
+      line-height: 1.45;
+      margin: 0;
+      text-align: left;
+      transition: var(--transition);
+    }
+
+    .blog-card-wrapper:hover .blog-title-under {
+      color: var(--gold-primary);
+    }
+
+    /* Arrow Controls */
+    .blog-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 50px;
+      margin-top: 50px;
+    }
+
+    .blog-arrow {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      color: #c5a880;
+      /* Tan/Gold color */
+      font-size: 2.8rem;
+      font-weight: 200;
+      transition: var(--transition);
+      padding: 0 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .blog-arrow:hover {
+      color: var(--navy-deep);
+      transform: scale(1.15);
+    }
+
+    /* ----------------------------------------------------
+       GALLERY (MOSAIC GRID WITH VIDEO MODAL)
+       ---------------------------------------------------- */
+    .gallery-header {
+      text-align: center;
+      margin-bottom: 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .gallery-collage {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 15px;
+      margin: 0 auto;
+    }
+
+    .gallery-col {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .gallery-item {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+
+      /* Clean, slightly rounded edges */
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      background-color: #f7f6f3;
+      cursor: pointer;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+
+    /* Column 1, 3, 5 items are tall, so they take 100% height of the column */
+    .gallery-col-tall {
+      height: 100%;
+    }
+
+    .gallery-col-tall .gallery-item {
+      height: 100%;
+    }
+
+    /* Column 2 and 4 have split items */
+    .gallery-col-split .gallery-item {
+      flex: 1;
+      height: calc(50% - 7.5px);
+    }
+
+    /* Overlay inside Column 2 Top */
+    .gallery-overlay-box {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(255, 255, 255, 0.95);
+      padding: 18px 12px;
+      text-align: center;
+      width: 80%;
+      box-sizing: border-box;
+      pointer-events: none;
+      border: 1px solid rgba(197, 168, 128, 0.25);
+      z-index: 3;
+    }
+
+    .gallery-overlay-box h4 {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 5px;
+      line-height: 1.2;
+    }
+
+    .gallery-overlay-box p {
+      font-size: 0.85rem;
+      font-family: 'Lora', serif;
+      color: var(--gold-primary);
+      font-style: italic;
+      margin: 0;
+    }
+
+    /* Play Button Overlay inside Column 3 */
+    .gallery-play-btn {
+      position: absolute;
+      bottom: 25px;
+      left: 25px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy-deep);
+      font-size: 1.1rem;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+      transition: var(--transition);
+      z-index: 3;
+    }
+
+    .gallery-play-btn:hover {
+      background: var(--gold-primary);
+      color: #fff;
+      transform: scale(1.1);
+    }
+
+    /* Text banner overlay inside Column 5 */
+    .gallery-text-banner {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      right: 20px;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 10px 15px;
+      text-align: center;
+      border-radius: 4px;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .gallery-text-banner span {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-family: 'Bricolage Grotesque', sans-serif;
+    }
+
+    /* Video Lightbox Modal */
+    .video-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(14, 19, 31, 0.95);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+
+    .video-modal.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .video-container {
+      width: 90%;
+      max-width: 900px;
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .close-video-modal {
+      position: absolute;
+      top: -45px;
+      right: 0;
+      color: var(--text-light);
+      font-size: 2rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .close-video-modal:hover {
+      color: var(--gold-primary);
+    }
+
+    /* ----------------------------------------------------
+       EXPERT BANNER (CTA)
+       ---------------------------------------------------- */
+    /* ----------------------------------------------------
+       EXPERT BANNER (CTA) - REDESIGNED
+       ---------------------------------------------------- */
+    .expert-banner {
+      position: relative;
+      height: 600px;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 5%;
+    }
+
+    .expert-banner::before {
+      display: none;
+    }
+
+    .expert-card {
+      position: relative;
+      padding: 40px 20px;
+      max-width: 850px;
+      width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      background: linear-gradient(90deg, rgba(208, 192, 158, 0.5) 0%, #D0C09E 49.52%, rgba(208, 192, 158, 0.5) 100%);
+    }
+
+    .expert-card-title {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 120px;
+      font-weight: 300;
+      color: #51422E;
+      margin: 0;
+      line-height: 0.9;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .expert-card-subtitle {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 22.55px;
+      font-weight: 300;
+      color: #51422E;
+      margin: 15px 0 45px 0;
+      letter-spacing: 40%;
+      text-transform: uppercase;
+      line-height: 100%;
+    }
+
+    .expert-card-btn {
+      background: transparent;
+      border: 1px solid #51422E;
+      color: #51422E;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 14.49px;
+      font-weight: 600;
+      padding: 10px 36px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .expert-card-btn:hover {
+      background: #3d352e;
+      color: #ffffff;
+    }
+
+    /* ----------------------------------------------------
+       FOOTER
+       ---------------------------------------------------- */
+    .footer {
+      background-color: var(--navy-deep);
+      color: var(--text-light);
+      padding: 80px 5% 30px 5%;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 1fr 1fr 1.2fr;
+      gap: 50px;
+      margin-bottom: 60px;
+    }
+
+    .footer-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .footer-logo {
+      height: 50px;
+      width: auto;
+      object-fit: contain;
+      margin-bottom: 20px;
+      align-self: flex-start;
+    }
+
+    .footer-about-text {
+      font-size: 18px;
+      color: #94a3b8;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    .footer-badges {
+      display: flex;
+      gap: 15px;
+      margin-top: auto;
+    }
+
+    .footer-badge {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      border: 1px solid rgba(197, 168, 128, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--gold-primary);
+      background-color: rgba(255, 255, 255, 0.02);
+    }
+
+    .footer-col-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-light);
+      margin-bottom: 25px;
+      position: relative;
+      padding-bottom: 8px;
+    }
+
+    .footer-col-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 30px;
+      height: 2px;
+      background-color: var(--gold-primary);
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .footer-link {
+      font-size: 18px;
+      color: #94a3b8;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .footer-link:hover {
+      color: var(--gold-primary);
+      transform: translateX(4px);
+    }
+
+    .footer-contact-item {
+      display: flex;
+      gap: 15px;
+      align-items: flex-start;
+      margin-bottom: 20px;
+      font-size: 18px;
+      color: #94a3b8;
+    }
+
+    .footer-contact-item i {
+      color: var(--gold-primary);
+      font-size: 1rem;
+      margin-top: 3px;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    .social-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.05);
+      color: #94a3b8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      transition: var(--transition);
+    }
+
+    .social-icon:hover {
+      background-color: var(--gold-primary);
+      color: var(--bg-white);
+      transform: translateY(-3px);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .copyright {
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+
+    /* ----------------------------------------------------
+       INQUIRY FORM MODAL
+       ---------------------------------------------------- */
+    .inquiry-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(14, 19, 31, 0.7);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+
+    .inquiry-modal.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .inquiry-card {
+      background-color: var(--bg-white);
+      border-radius: 12px;
+      width: 90%;
+      max-width: 550px;
+      padding: 40px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      border: 1px solid rgba(197, 168, 128, 0.2);
+    }
+
+    .close-inquiry-modal {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 1.5rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .close-inquiry-modal:hover {
+      color: var(--gold-primary);
+    }
+
+    .inquiry-title {
+      font-size: 1.75rem;
+      margin-bottom: 10px;
+      color: var(--navy-deep);
+    }
+
+    .inquiry-subtitle {
+      font-size: 18px;
+      color: var(--text-muted);
+      margin-bottom: 25px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--navy-deep);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+      border-radius: 6px;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 14px;
+      color: var(--navy-deep);
+      transition: var(--transition);
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 0 3px rgba(197, 168, 128, 0.15);
+    }
+
+    textarea.form-input {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    section#blog {
+      background-color: #F5F5F5;
+    }
+
+    /* ----------------------------------------------------
+       RESPONSIVE BREAKPOINTS
+       ---------------------------------------------------- */
+    @media (max-width: 1200px) {
+      .about-container {
+        gap: 40px;
+      }
+
+      .usp-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .section {
+        padding: 70px 5% 60px 5%;
+      }
+
+      .header {
+        padding: 15px 5%;
+      }
+
+      .nav-group {
+        display: none;
+        /* Hide standard nav on mobile */
+      }
+
+      .mobile-toggle {
+        display: block;
+      }
+
+      .hero-bottom-bar {
+        bottom: 30px;
+        padding: 0 2%;
+      }
+
+      .hero-bottom-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        margin: 0 15px;
+      }
+
+      .hero-text-block {
+        max-width: 100%;
+      }
+
+      .hero-title-main {
+        font-size: 1.6rem;
+      }
+
+      .hero-desc-sub {
+        font-size: 0.85rem;
+      }
+
+      .hero-buttons-block {
+        width: 100%;
+        gap: 12px;
+      }
+
+      .hero-btn-contact,
+      .hero-btn-quote {
+        flex: 1;
+        padding: 10px 16px;
+        font-size: 0.8rem;
+      }
+
+      .hero-arrow-btn {
+        font-size: 1.6rem;
+      }
+
+      .about-container {
+        grid-template-columns: 1fr;
+      }
+
+      .about-img {
+        margin: 10px auto 0 auto;
+        display: block;
+      }
+
+      .about-stats-row {
+        max-width: 100%;
+      }
+
+      .testi-arrow i {
+        font-size: 40px;
+        font-weight: 600;
+      }
+
+      .accessories-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .crafts-container {
+        grid-template-columns: 1fr;
+      }
+
+      .crafts-left {
+        padding: 50px 30px;
+      }
+
+      .crafts-right {
+        height: 350px;
+      }
+
+      .ba-display-area {
+        height: 450px;
+      }
+
+      .installation-cta-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+      }
+
+      .installation-cta-title {
+        font-size: 1.8rem;
+      }
+
+      .installation-cta-graphic {
+        opacity: 0.08;
+        right: 0;
+        bottom: 0;
+        height: 140px;
+      }
+
+      .locations-container {
+        grid-template-columns: 1fr;
+      }
+
+      .expert-card {
+        padding: 40px 24px;
+      }
+
+      .expert-card-title {
+        font-size: 3.2rem;
+      }
+
+      .expert-card-subtitle {
+        font-size: 0.85rem;
+        letter-spacing: 3px;
+        margin: 10px 0 30px 0;
+      }
+
+      .expert-card-btn {
+        padding: 12px 24px;
+        font-size: 0.75rem;
+      }
+
+      .testi-cards-row {
+        flex-direction: column;
+        height: auto;
+        overflow: visible;
+      }
+
+      .testi-google-card {
+        flex: 0 0 auto;
+        padding: 40px 24px;
+      }
+
+      .testi-review-card {
+        border-left: 1px solid rgba(0, 0, 0, 0.07);
+        height: 340px;
+      }
+
+      .testi-peek-card {
+        display: none;
+      }
+
+      .testi-slide-inner {
+        padding: 32px 28px;
+      }
+
+      .testi-review-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+      }
+
+      .blog-card-wrapper {
+        flex: 0 0 calc(50% - 15px);
+      }
+
+      .blog-card-flip {
+        height: 440px;
+      }
+
+      .gallery-collage {
+        grid-template-columns: repeat(2, 1fr);
+        height: auto;
+        gap: 15px;
+      }
+
+      .gallery-col {
+        height: auto;
+      }
+
+      .gallery-col-tall .gallery-item {
+        height: 350px;
+      }
+
+      .gallery-col-split .gallery-item {
+        height: 180px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .usp-card:not(:nth-child(4n)):before {
+        display: none;
+      }
+
+      .heading-lg,
+      .heading-md,
+      .serif-all-caps,
+      .custom-content-new h2,
+      .blog-header h2 {
+        font-size: 1.85rem !important;
+        font-family: 'Lora', serif !important;
+        line-height: 1.3 !important;
+      }
+
+      .hero-title-main {
+        font-size: 1.35rem;
+      }
+
+      .about-stats-row {
+        max-width: 100% !important;
+        flex-wrap: wrap !important;
+        gap: 20px !important;
+        justify-content: space-between !important;
+      }
+
+      .about-stat-item {
+        flex: 0 0 calc(50% - 10px) !important;
+        text-align: center !important;
+      }
+
+      .accessories-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .usp-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .usp-card {
+        padding: 36px 24px;
+      }
+
+      .blog-card-wrapper {
+        flex: 0 0 100%;
+      }
+
+      .blog-card-flip {
+        height: 400px;
+      }
+
+      .gallery-collage {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-col-tall .gallery-item {
+        height: 300px;
+      }
+
+      .gallery-col-split .gallery-item {
+        height: 180px;
+      }
+
+      .expert-title {
+        font-size: 2.25rem;
+      }
+
+      .expert-card {
+        padding: 30px 20px !important;
+      }
+
+      .expert-card-title {
+        font-size: 3.5rem !important;
+        line-height: 1.1 !important;
+      }
+
+      .expert-card-subtitle {
+        font-size: 0.95rem !important;
+        letter-spacing: 5px !important;
+        margin: 15px 0 30px 0 !important;
+        line-height: 1.3 !important;
+      }
+
+      .expert-card-btn {
+        font-size: 12px !important;
+        padding: 12px 28px !important;
+      }
+
+      .map-floating-badges {
+        position: relative !important;
+        right: auto !important;
+        bottom: auto !important;
+        margin-top: 35px !important;
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        gap: 12px !important;
+      }
+
+      .loc-badge-floating {
+        align-self: center !important;
+        width: auto !important;
+        margin: 0 !important;
+      }
+
+      .inquiry-card {
+        padding: 24px 20px !important;
+      }
+
+      .inquiry-title {
+        font-size: 1.4rem !important;
+      }
+
+      .inquiry-subtitle {
+        font-size: 14px !important;
+        margin-bottom: 15px !important;
+      }
+
+      .form-group {
+        margin-bottom: 12px !important;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 15px !important;
+        text-align: center !important;
+      }
+
+      .footer-bottom .footer-links {
+        justify-content: center !important;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .features-list {
+        grid-template-columns: 1fr;
+      }
+
+      .ba-display-area {
+        height: 380px;
+      }
+
+      /* Testimonials Stacked Mobile View */
+      .testi-review-card {
+        border-left: 1px solid rgba(0, 0, 0, 0.07);
+        border-top: none;
+        height: 480px !important;
+      }
+
+      .testi-slide-inner {
+        flex-direction: column !important;
+        padding: 0 !important;
+      }
+
+      .testi-slide-left {
+        flex: 0 0 auto !important;
+        width: 100% !important;
+        padding: 24px 24px 10px 24px !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+      }
+
+      .testi-nav-btns {
+        display: flex !important;
+        flex-direction: row !important;
+        gap: 15px !important;
+      }
+
+      .testi-slide-right {
+        flex: 1 !important;
+        padding: 10px 24px 24px 24px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+      }
+
+      .testi-review-text {
+        font-size: 14px !important;
+        line-height: 1.6 !important;
+        margin-bottom: 20px !important;
+      }
+    }
+
+    @media (max-width: 576px) {
+
+      .heading-lg,
+      .heading-md,
+      .serif-all-caps,
+      .custom-content-new h2,
+      .blog-header h2 {
+        font-size: 1.65rem !important;
+      }
+
+      .usp-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .ba-display-area {
+        height: 280px;
+      }
+
+      .expert-card-title {
+        font-size: 2.5rem !important;
+      }
+
+      .expert-card-subtitle {
+        font-size: 0.8rem !important;
+        letter-spacing: 3px !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ----------------------------------------------------
+       HEADER / NAVBAR
+       ---------------------------------------------------- -->
+  <header class="header" id="mainHeader">
+    <nav class="nav-group">
+      <a href="#tents" class="nav-link">Tents <i class="fa-solid fa-chevron-down"></i></a>
+      <a href="#locations" class="nav-link">Locations <i class="fa-solid fa-chevron-down"></i></a>
+      <a href="#accessories" class="nav-link">Accessories <i class="fa-solid fa-chevron-down"></i></a>
+    </nav>
+
+    <div class="logo-container">
+      <a href="#">
+        <!-- Display Logo from Assets. Fallback to Text Logo if missing -->
+        <img src="assets/Group.png" alt="Taluka's Logo" class="logo-img"
+          onerror="this.style.display='none'; document.getElementById('textLogo').style.display='block';">
+        <span id="textLogo" class="serif-font"
+          style="display:none; font-size: 2rem; color: #c5a880; font-weight: 700; letter-spacing: 2px;">TALUKA'S</span>
+      </a>
+    </div>
+
+    <nav class="nav-group">
+      <a href="#about" class="nav-link">About <i class="fa-solid fa-chevron-down"></i></a>
+      <a href="#blog" class="nav-link">Resources <i class="fa-solid fa-chevron-down"></i></a>
+      <a href="#contact" class="nav-link trigger-inquiry">Contact us <i class="fa-solid fa-chevron-down"></i></a>
+    </nav>
+
+    <div class="mobile-toggle" id="mobileMenuBtn">
+      <i class="fa-solid fa-bars"></i>
+    </div>
+  </header>
+
+  <!-- ----------------------------------------------------
+       HERO BANNER
+       ---------------------------------------------------- -->
+  <section class="hero-slider" id="hero">
+    <!-- Slide 1 (Tent) -->
+    <div class="slide active" style="background-image: url('assets/4eeeec9df4df3cce6c55a680330c91ede97998a7.jpg');">
+    </div>
+    <!-- Slide 2 -->
+    <div class="slide" style="background-image: url('assets/c4350b502fd759798b124b997d08192f7d0eda5b.jpg');"></div>
+    <!-- Slide 3 (Tassels) -->
+    <div class="slide" style="background-image: url('assets/6b618ad6c77c683bd2c3d9cf0cc1c69edba2ba87.jpg');"></div>
+
+    <div class="hero-bottom-bar">
+      <div class="hero-arrow-btn" id="heroPrev"><i class="fa-solid fa-chevron-left"></i></div>
+      <div class="hero-bottom-content">
+        <div class="hero-text-block">
+          <h2 class="hero-title-main">DRAPED IN ELEGANCE, DESIGNED FOR DREAMS</h2>
+          <p class="hero-desc-sub">Transform your venue with handcrafted wedding canopies that blend tradition, style,
+            and sophistication.</p>
+        </div>
+        <div class="hero-buttons-block">
+          <a href="#" class="hero-btn-contact trigger-inquiry">CONTACT US</a>
+          <a href="#" class="hero-btn-quote trigger-inquiry">REQUEST QUOTE</a>
+        </div>
+      </div>
+      <div class="hero-arrow-btn" id="heroNext"><i class="fa-solid fa-chevron-right"></i></div>
+    </div>
+  </section>
+
+  <!-- ----------------------------------------------------
+       PARTNERS / CLIENT LOGOS
+       ---------------------------------------------------- -->
+  <section class="partners-section">
+    <div class="partners-carousel-track">
+      <!-- First Set of Logos -->
+      <div class="partners-slide-wrapper">
+        <div class="partner-panel">
+          <img src="assets/logos/a2ecf6f8ad0dd0d84ed495cdf4e7ba5ac45d9d6e.png" alt="Reliance" class="partner-logo">
+        </div>
+        <div class="partner-panel">
+          <img src="assets/logos/3ec68b7928f1d6f981c2f05b515c56a56983d469.png" alt="Coca Cola" class="partner-logo">
+        </div>
+        <div class="partner-panel">
+          <img src="assets/logos/cff1e3e4f2b6dcb82e5e46b9e2882ddbd2fc89f0.png" alt="Adani" class="partner-logo">
+        </div>
+        <div class="partner-panel">
+          <img src="assets/logos/ffe33921391fa3984d7da6be228c628f331055e1.png" alt="Pepsi" class="partner-logo">
+        </div>
+        <div class="partner-panel">
+          <img src="assets/logos/87d96eb3161b21ba21575f98ceecaf254aa7135c.png" alt="Fairmont" class="partner-logo">
+        </div>
+      </div>
+      <!-- Duplicate Set for Seamless Loop sliding -->
+      <div class="partners-slide-wrapper">
+        <div class="partner-panel">
+          <img src="assets/logos/a2ecf6f8ad0dd0d84ed495cdf4e7ba5ac45d9d6e.png" alt="Reliance" class="partner-logo">
+        </div>
+        <div class="partner-panel">
+          <img src="assets/logos/3ec68b7928f1d6f981c2f05b515c56a56983d469.png" alt="Coca Cola" class="partner-logo">
+        </div>
+        <div class="partner-panel">
+          <img src="assets/logos/cff1e3e4f2b6dcb82e5e46b9e2882ddbd2fc89f0.png" alt="Adani" class="partner-logo">
+        </div>
+        <div class="partner-panel">
+          <img src="assets/logos/ffe33921391fa3984d7da6be228c628f331055e1.png" alt="Pepsi" class="partner-logo">
+        </div>
+        <div class="partner-panel">
+          <img src="assets/logos/87d96eb3161b21ba21575f98ceecaf254aa7135c.png" alt="Fairmont" class="partner-logo">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ----------------------------------------------------
+       ABOUT US
+       ---------------------------------------------------- -->
+  <section class="section" id="about">
+    <div class="about-container">
+      <div class="about-left">
+        <span class="tagline tagline-blue">ABOUT US</span>
+        <h2 class="serif-all-caps">LEADING TENT MANUFACTURER IN JAIPUR, RAJASTHAN</h2>
+        <img src="assets/tent (1).png" alt="Leading Tent Manufacturer in Jaipur" class="about-img">
+      </div>
+
+      <div class="about-right">
+        <p class="about-p">
+          With more than 3 decades of experience and in depth knowledge in developing, designing and supplying tents. We
+          are leading tent manufacturers in Jaipur, Rajasthan. With a focus on the India, UK, USA, Australia, and
+          Canada, we are among the top tent producers, exporters, and suppliers globally. Our tents are universally
+          admired for their durability, functionality, and overall uniqueness, tents can offer a plethora of playful
+          design options to any outdoor wedding space.
+        </p>
+
+        <h3 class="features-title-blue">OUR FEATURES</h3>
+        <ul class="features-list-bullets">
+          <li>Bright, Cool, And Soothing Colors</li>
+          <li>Eco Friendly</li>
+          <li>Traditional Designs with Modern Touch</li>
+          <li>Manufacture by Rich Fabric</li>
+          <li>Useful in all kinds of Weather and Environment</li>
+          <li>Easily Recycle</li>
+          <li>Easy to Install</li>
+        </ul>
+
+        <hr class="about-divider">
+
+        <div class="about-stats-row">
+          <div class="about-stat-item">
+            <div class="about-stat-num">45+</div>
+            <div class="about-stat-lbl">Years of Experience</div>
+          </div>
+          <div class="about-stat-item">
+            <div class="about-stat-num">6+</div>
+            <div class="about-stat-lbl">Countries</div>
+          </div>
+          <div class="about-stat-item">
+            <div class="about-stat-num">1000+</div>
+            <div class="about-stat-lbl">Happy Clients</div>
+          </div>
+          <div class="about-stat-item">
+            <div class="about-stat-num">1500+</div>
+            <div class="about-stat-lbl">Tent Accessories</div>
+          </div>
+        </div>
+
+        <div class="about-btn-wrapper">
+          <button class="btn btn-gold trigger-inquiry">Know More</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ----------------------------------------------------
+       TENT CATEGORIES
+       ---------------------------------------------------- -->
+  <section class="section section-offset" id="tents" style="padding: 100px 0 80px 0;">
+    <div class="categories-header" style="text-align: center; margin-bottom: 60px; padding: 0 5%;">
+      <span class="tagline tagline-blue">TENT CATEGORIES</span>
+      <h2 class="serif-all-caps" style="font-size: 2.8rem; margin-bottom: 20px;">TENT SOLUTIONS FOR EVERY OUTDOOR &
+        INDOOR NEED</h2>
+      <p class="text-desc"
+        style="margin: 0 auto 40px auto; max-width: 800px; font-family: 'Bricolage Grotesque', sans-serif;">
+        With more than 3 decades of experience and in depth knowledge in developing, designing and supplying tents. We
+        are leading tent manufacturers in Jaipur, Rajasthan. With a focus on the India, UK, USA, Australia, and Canada,
+        we are among the top tent producers, exporters, and suppliers globally.
+      </p>
+    </div>
+
+    <div class="categories-carousel-container">
+      <!-- Gradient Mask Overlays -->
+      <div class="carousel-mask mask-left"></div>
+      <div class="carousel-mask mask-right"></div>
+
+      <div class="categories-carousel-track" id="categoriesTrack">
+        <!-- Clone 3 (Wedding Tents) -->
+        <div class="category-panel">
+          <img src="assets/2afb89816d193df6d0140664323f70e929d02908.png" alt="Wedding Tents">
+          <div class="category-overlay">
+            <h3>Wedding Tents</h3>
+            <p>Wedding canopies are always admired for their functionality, durability and comprehensive exclusivity.
+            </p>
+          </div>
+        </div>
+
+        <!-- Clone 4 (Mughal Canopies) -->
+        <div class="category-panel">
+          <img src="assets/tent (3).png" alt="Mughal Canopies">
+          <div class="category-overlay">
+            <h3>Mughal Canopies</h3>
+            <p>Grand event canopies admired for their exquisite block prints and spectacular interiors.</p>
+          </div>
+        </div>
+
+        <!-- Clone 5 (Safari Glamping Tents) -->
+        <div class="category-panel">
+          <img src="assets/tent (2).png" alt="Safari Glamping Tents">
+          <div class="category-overlay">
+            <h3>Safari Glamping Tents</h3>
+            <p>Double-roof safari cottage tents engineered specifically for luxury glamping resorts.</p>
+          </div>
+        </div>
+
+        <!-- Panel 1 (Original 1) -->
+        <div class="category-panel">
+          <img src="assets/dce77ea3831e544da054d15445b0d9b21cdfa91f.png" alt="Luxury Marquees">
+          <div class="category-overlay">
+            <h3>Luxury Marquees</h3>
+            <p>Handcrafted royal marquees designed to elevate grand outdoor celebrations.</p>
+          </div>
+        </div>
+
+        <!-- Panel 2 (Original 2) -->
+        <div class="category-panel">
+          <img src="assets/6b618ad6c77c683bd2c3d9cf0cc1c69edba2ba87.jpg" alt="Bespoke Canopies">
+          <div class="category-overlay">
+            <h3>Bespoke Canopies</h3>
+            <p>Bespoke garden umbrellas decorated with traditional mirror-work and gold details.</p>
+          </div>
+        </div>
+
+        <!-- Panel 3 (Original 3 - Wedding Tents) -->
+        <div class="category-panel">
+          <img src="assets/2afb89816d193df6d0140664323f70e929d02908.png" alt="Wedding Tents">
+          <div class="category-overlay">
+            <h3>Wedding Tents</h3>
+            <p>Wedding canopies are always admired for their functionality, durability and comprehensive exclusivity.
+            </p>
+          </div>
+        </div>
+
+        <!-- Panel 4 (Original 4) -->
+        <div class="category-panel">
+          <img src="assets/tent (3).png" alt="Mughal Canopies">
+          <div class="category-overlay">
+            <h3>Mughal Canopies</h3>
+            <p>Grand event canopies admired for their exquisite block prints and spectacular interiors.</p>
+          </div>
+        </div>
+
+        <!-- Panel 5 (Original 5) -->
+        <div class="category-panel">
+          <img src="assets/tent (2).png" alt="Safari Glamping Tents">
+          <div class="category-overlay">
+            <h3>Safari Glamping Tents</h3>
+            <p>Double-roof safari cottage tents engineered specifically for luxury glamping resorts.</p>
+          </div>
+        </div>
+
+        <!-- Clone 1 (Luxury Marquees) -->
+        <div class="category-panel">
+          <img src="assets/dce77ea3831e544da054d15445b0d9b21cdfa91f.png" alt="Luxury Marquees">
+          <div class="category-overlay">
+            <h3>Luxury Marquees</h3>
+            <p>Handcrafted royal marquees designed to elevate grand outdoor celebrations.</p>
+          </div>
+        </div>
+
+        <!-- Clone 2 (Bespoke Canopies) -->
+        <div class="category-panel">
+          <img src="assets/6b618ad6c77c683bd2c3d9cf0cc1c69edba2ba87.jpg" alt="Bespoke Canopies">
+          <div class="category-overlay">
+            <h3>Bespoke Canopies</h3>
+            <p>Bespoke garden umbrellas decorated with traditional mirror-work and gold details.</p>
+          </div>
+        </div>
+
+        <!-- Clone 3b (Wedding Tents) -->
+        <div class="category-panel">
+          <img src="assets/2afb89816d193df6d0140664323f70e929d02908.png" alt="Wedding Tents">
+          <div class="category-overlay">
+            <h3>Wedding Tents</h3>
+            <p>Wedding canopies are always admired for their functionality, durability and comprehensive exclusivity.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="carousel-nav-row">
+      <div class="carousel-chevron" id="catPrev"><i class="fa-solid fa-chevron-left"></i></div>
+      <button class="btn btn-gold trigger-inquiry" style="border-radius: 0;">View All Categories</button>
+      <div class="carousel-chevron" id="catNext"><i class="fa-solid fa-chevron-right"></i></div>
+    </div>
+  </section>
+
+  <!-- ----------------------------------------------------
+       CUSTOMIZATION & INTERACTIVE HOTSPOTS
+       ---------------------------------------------------- -->
+  <!-- ----------------------------------------------------
+       CUSTOMIZATION SECTION (REDESIGNED FIGMA LAYOUT)
+       ---------------------------------------------------- -->
+  <section class="customization-section">
+    <div class="custom-visual-new">
+      <img src="assets/customization-banner-img.png" alt="Expertly Crafted Tents Just For You">
+    </div>
+
+    <div class="custom-content-new">
+      <span class="tagline-custom">CUSTOMIZATION</span>
+      <h2>EXPERTLY CRAFTED TENTS JUST FOR YOU</h2>
+      <p>
+        Discuss your upcoming event, and we'll provide personalized customization to ensure it's both stunning and
+        perfectly suited to your needs!
+      </p>
+      <button class="custom-btn-new trigger-inquiry">Inquiry For Customization</button>
+    </div>
+  </section>
+
+  <!-- ----------------------------------------------------
+       ACCESSORIES (REDESIGNED FIGMA LAYOUT)
+       ---------------------------------------------------- -->
+  <section class="section section-offset" id="accessories">
+    <div class="accessories-container">
+      <div class="accessories-header">
+        <span class="tagline tagline-blue">ACCESSORIES</span>
+        <h2 class="serif-all-caps" style="font-size: 2.8rem; margin-bottom: 20px;">EXTENSIVE COLLECTION OF TENT
+          ACCESSORIES FOR CUSTOMIZED</h2>
+        <p class="text-desc"
+          style="margin: 0 auto 40px auto; max-width: 800px; font-family: 'Bricolage Grotesque', sans-serif;">
+          With more than 3 decades of experience and in depth knowledge in developing, designing and supplying tents. We
+          are leading tent manufacturers in Jaipur, Rajasthan. With a focus on the India, UK, USA, Australia, and
+          Canada, we are among the top tent producers, exporters, and suppliers globally.
+        </p>
+      </div>
+
+      <div class="accessories-grid">
+        <!-- Card 1 (Tassels - White Tassel) -->
+        <div class="accessory-card">
+          <div class="accessory-img-box">
+            <img src="assets/image 37.png" alt="Tassels">
+            <div class="accessory-hover-overlay">
+              <button class="hover-view-all trigger-inquiry">View All</button>
+            </div>
+          </div>
+          <div class="accessory-label">TASSELS</div>
+        </div>
+
+        <!-- Card 2 (Valances - Gold Tassels) -->
+        <div class="accessory-card">
+          <div class="accessory-img-box">
+            <img src="assets/image 37 (1).png" alt="Valances">
+            <div class="accessory-hover-overlay">
+              <button class="hover-view-all trigger-inquiry">View All</button>
+            </div>
+          </div>
+          <div class="accessory-label">VALANCES</div>
+        </div>
+
+        <!-- Card 3 (Fabric Prints - Block Print) -->
+        <div class="accessory-card">
+          <div class="accessory-img-box">
+            <img src="assets/image 37 (2).png" alt="Fabric Prints">
+            <div class="accessory-hover-overlay">
+              <button class="hover-view-all trigger-inquiry">View All</button>
+            </div>
+          </div>
+          <div class="accessory-label">FABRIC PRINTS</div>
+        </div>
+
+        <!-- Card 4 (Fabric Colors - Green Stripes) -->
+        <div class="accessory-card">
+          <div class="accessory-img-box">
+            <img src="assets/image 37 (3).png" alt="Fabric Colors">
+            <div class="accessory-hover-overlay">
+              <button class="hover-view-all trigger-inquiry">View All</button>
+            </div>
+          </div>
+          <div class="accessory-label">FABRIC COLORS</div>
+        </div>
+      </div>
+
+      <div class="btn-center" style="text-align: center; margin-top: 50px;">
+        <button class="btn btn-gold trigger-inquiry" style="border-radius: 0;">View All Accessories</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ----------------------------------------------------
+       CRAFTSMANSHIP
+       ---------------------------------------------------- */ -->
+  <section class="section" style="padding-left: 0; padding-right: 0;">
+    <div class="crafts-container">
+      <div class="crafts-left">
+        <span class="tagline" style="color: var(--gold-primary);">Craftsmanship</span>
+        <h2 class="heading-md" style="color: var(--text-light); margin-bottom: 25px; text-transform: uppercase;">BUILT
+          WITH<br>PRECISION, CRAFTED<br>WITH PASSION</h2>
+        <p class="text-desc" style="font-size: 1rem; line-height: 1.7; margin-bottom: 35px;">
+          Discuss your upcoming event, and we'll provide personalized customization to ensure it's both stunning and
+          perfectly suited to your needs!
+        </p>
+        <div>
+          <button class="btn btn-white trigger-inquiry" style="text-transform: none;">Inquiry For Customization</button>
+        </div>
+      </div>
+      <div class="crafts-right">
+        <img src="assets/aunty.png" alt="Jaipur Block Printing Process" class="crafts-img">
+      </div>
+    </div>
+  </section>
+
+  <!-- ----------------------------------------------------
+       INSTALLATION (BEFORE / AFTER)
+       ---------------------------------------------------- -->
+  <section class="section section-offset">
+    <div class="installation-header"
+      style="text-align: center; margin-bottom: 50px; display: flex; flex-direction: column; align-items: center;">
+      <span class="tagline tagline-blue" style="margin-bottom: 12px;">INSTALLATION</span>
+      <h2 class="serif-all-caps" style="font-size: 2.8rem; margin-bottom: 20px;">BEFORE AFTER ZERO</h2>
+      <p class="text-desc"
+        style="margin: 0 auto; max-width: 800px; font-family: 'Bricolage Grotesque', sans-serif; text-align: center;">
+        With more than 3 decades of experience and in depth knowledge in developing, designing and supplying tents. We
+        are leading tent manufacturers in Jaipur, Rajasthan. With a focus on the India, UK, USA, Australia, and Canada,
+        we are among the top tent producers, exporters, and suppliers globally.
+      </p>
+    </div>
+
+    <div class="ba-display-area" id="installationSlider">
+      <!-- After Image (Background) -->
+      <img src="assets/4eeeec9df4df3cce6c55a680330c91ede97998a7.jpg" alt="Dressed Luxury Setup"
+        class="ba-image ba-image-after" id="imgAfter">
+
+      <!-- Before Image (Foreground, clipped) -->
+      <img src="assets/5d312e81e30f9d33424bf9e50df8adbfca81efd9.jpg" alt="Setup Stage (Empty Lawn)"
+        class="ba-image ba-image-before" id="imgBefore">
+
+      <!-- Labels -->
+      <span class="ba-label ba-label-before">Before</span>
+      <span class="ba-label ba-label-after">After</span>
+
+      <!-- Slider input for dragging -->
+      <input type="range" min="0" max="100" value="50" class="ba-slider-input" id="baSliderInput"
+        aria-label="Before and after slider">
+
+      <!-- Drag Handle -->
+      <div class="ba-slider-handle">
+        <div class="ba-slider-button">
+          <i class="fa-solid fa-chevron-left"></i>
+          <i class="fa-solid fa-chevron-right"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="installation-cta-content">
+      <div class="installation-cta-text">
+        <h3 class="installation-cta-title">Do you have any project we can help with?</h3>
+        <p class="installation-cta-desc">With more than 3 decades of experience and in depth knowledge in developing,
+          designing and supplying tents.</p>
+        <a href="#" class="installation-cta-link trigger-inquiry">Inquiry For Customization <i
+            class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="installation-cta-graphic">
+        <img src="assets/tent-vector.png" alt="Tent Silhouette" class="cta-tent-vector">
+      </div>
+    </div>
+  </section>
+
+  <!-- ----------------------------------------------------
+       LOCATIONS (REDESIGNED)
+       ---------------------------------------------------- -->
+  <section class="section" id="locations" style="padding: 100px 5% 100px 5%;">
+    <!-- Centered Header -->
+    <div class="installation-header"
+      style="text-align: center; margin-bottom: 60px; display: flex; flex-direction: column; align-items: center;">
+      <span class="tagline tagline-blue" style="margin-bottom: 12px;">LOCATIONS</span>
+      <h2 class="serif-all-caps" style="font-size: 2.8rem; margin-bottom: 20px;">DELIVERING EXCELLENCE ACROSS CONTINENTS
+      </h2>
+      <p class="text-desc"
+        style="margin: 0 auto; max-width: 850px; font-family: 'Bricolage Grotesque', sans-serif; text-align: center;">
+        With a legacy spanning over 30 years, we design, manufacture and deliver premium tents across the world. Our
+        global clientele is a testament to our quality, innovation and commitment to excellence.
+      </p>
+    </div>
+
+    <div class="locations-container">
+      <div class="map-wrapper">
+        <img src="assets/Vector.png" alt="World Map Silhouette" class="map-img"
+          onerror="this.src='https://raw.githubusercontent.com/johan/world.geo.json/master/countries.geo.json';">
+
+        <!-- Map Markers -->
+        <div class="map-marker m-canada">
+          <div class="marker-dot"></div>
+          <div class="marker-label">Canada <i class="fa-solid fa-chevron-right"
+              style="font-size: 0.55rem; margin-left: 2px;"></i></div>
+        </div>
+        <div class="map-marker m-usa">
+          <div class="marker-dot"></div>
+          <div class="marker-label">USA <i class="fa-solid fa-chevron-right"
+              style="font-size: 0.55rem; margin-left: 2px;"></i></div>
+        </div>
+        <div class="map-marker m-uk">
+          <div class="marker-dot"></div>
+          <div class="marker-label">UK <i class="fa-solid fa-chevron-right"
+              style="font-size: 0.55rem; margin-left: 2px;"></i></div>
+        </div>
+        <div class="map-marker m-france">
+          <div class="marker-dot"></div>
+          <div class="marker-label">France <i class="fa-solid fa-chevron-right"
+              style="font-size: 0.55rem; margin-left: 2px;"></i></div>
+        </div>
+        <div class="map-marker m-uae">
+          <div class="marker-dot"></div>
+          <div class="marker-label">UAE <i class="fa-solid fa-chevron-right"
+              style="font-size: 0.55rem; margin-left: 2px;"></i></div>
+        </div>
+        <div class="map-marker m-australia">
+          <div class="marker-dot"></div>
+          <div class="marker-label">Australia <i class="fa-solid fa-chevron-right"
+              style="font-size: 0.55rem; margin-left: 2px;"></i></div>
+        </div>
+
+        <!-- Floating Category Badges on Bottom Right -->
+        <div class="map-floating-badges">
+          <div class="loc-badge-floating trigger-inquiry">
+            <span>Safari Glamping Tents</span>
+            <i class="fa-solid fa-chevron-right"></i>
+          </div>
+          <div class="loc-badge-floating trigger-inquiry">
+            <span>Bell Tents</span>
+            <i class="fa-solid fa-chevron-right"></i>
+          </div>
+          <div class="loc-badge-floating trigger-inquiry">
+            <span>Events Tents</span>
+            <i class="fa-solid fa-chevron-right"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ----------------------------------------------------
+       TESTIMONIALS (REDESIGNED)
+       ---------------------------------------------------- -->
+  <section class="testimonials-section">
+    <!-- Centered Header -->
+    <div class="testimonials-header">
+      <span class="tagline tagline-blue" style="margin-bottom: 12px;">TESTIMONIALS</span>
+      <h2 class="serif-all-caps" style="font-size: 2.8rem;">WHERE EXCEPTIONAL SERVICE<br>MEETS CLIENT SATISFACTION</h2>
+    </div>
+
+    <!-- Cards Row -->
+    <div class="testi-cards-row">
+
+      <!-- Left: Google Rating Card -->
+      <div class="testi-google-card">
+        <div class="testi-rating-num">4.7</div>
+        <div class="testi-stars">
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+        </div>
+        <div class="testi-rating-label">Customer Feedback<br>from Google Reviews</div>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google Logo"
+          class="testi-google-logo">
+      </div>
+
+      <!-- Center: Active Review Card -->
+      <div class="testi-review-card" id="testiReviewCard">
+
+        <!-- Slide 1 -->
+        <div class="testi-slide-inner active" data-index="0">
+          <div class="testi-slide-left">
+            <div class="testi-counter">01 <span>/ 05</span></div>
+            <div class="testi-nav-btns">
+              <button class="testi-arrow" id="testiPrev"><i class="fa-solid fa-chevron-left"></i></button>
+              <button class="testi-arrow" id="testiNext"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+          </div>
+          <div class="testi-slide-right">
+            <p class="testi-review-text">Beautiful tents and tireless service from Swati Taluka. The follow-up during
+              the process of choosing and designing the tents was always fantastic! Undoubtedly a company to recommend,
+              capable of giving shape to the requests of its customers.</p>
+            <div class="testi-author-info">
+              <div class="testi-reviewer-name">Rita Palma</div>
+              <div class="testi-reviewer-role">Photographer</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="testi-slide-inner" data-index="1">
+          <div class="testi-slide-left">
+            <div class="testi-counter">02 <span>/ 05</span></div>
+            <div class="testi-nav-btns">
+              <button class="testi-arrow" id="testiPrev2"><i class="fa-solid fa-chevron-left"></i></button>
+              <button class="testi-arrow" id="testiNext2"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+          </div>
+          <div class="testi-slide-right">
+            <p class="testi-review-text">We ordered custom Mughal tents for our desert resort in Arizona. The interior
+              lining block print work blew our guests away. Fantastic quality fabric that withstands desert winds.</p>
+            <div class="testi-author-info">
+              <div class="testi-reviewer-name">Marcus Vance</div>
+              <div class="testi-reviewer-role">Resort Owner, USA</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="testi-slide-inner" data-index="2">
+          <div class="testi-slide-left">
+            <div class="testi-counter">03 <span>/ 05</span></div>
+            <div class="testi-nav-btns">
+              <button class="testi-arrow" id="testiPrev3"><i class="fa-solid fa-chevron-left"></i></button>
+              <button class="testi-arrow" id="testiNext3"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+          </div>
+          <div class="testi-slide-right">
+            <p class="testi-review-text">The team customized every detail of our wedding canopies from the valance
+              scallop shape to the organic gold dye on tassels. Prompt shipping and helpful setup instructions.</p>
+            <div class="testi-author-info">
+              <div class="testi-reviewer-name">Elena Rostova</div>
+              <div class="testi-reviewer-role">Wedding Designer, UK</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="testi-slide-inner" data-index="3">
+          <div class="testi-slide-left">
+            <div class="testi-counter">04 <span>/ 05</span></div>
+            <div class="testi-nav-btns">
+              <button class="testi-arrow" id="testiPrev4"><i class="fa-solid fa-chevron-left"></i></button>
+              <button class="testi-arrow" id="testiNext4"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+          </div>
+          <div class="testi-slide-right">
+            <p class="testi-review-text">Outstanding craftsmanship and exceptional attention to detail. Every tent is a
+              work of art. Our glamping resort guests constantly comment on how beautiful and unique the structures are.
+            </p>
+            <div class="testi-author-info">
+              <div class="testi-reviewer-name">James Harrington</div>
+              <div class="testi-reviewer-role">Glamping Resort Owner, UK</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 5 -->
+        <div class="testi-slide-inner" data-index="4">
+          <div class="testi-slide-left">
+            <div class="testi-counter">05 <span>/ 05</span></div>
+            <div class="testi-nav-btns">
+              <button class="testi-arrow" id="testiPrev5"><i class="fa-solid fa-chevron-left"></i></button>
+              <button class="testi-arrow" id="testiNext5"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+          </div>
+          <div class="testi-slide-right">
+            <p class="testi-review-text">Delivered on time, on budget, and beyond expectations. The bespoke Block Print
+              Safari tents arrived perfectly packed and the quality exceeded every specification we requested.</p>
+            <div class="testi-author-info">
+              <div class="testi-reviewer-name">Sophia Laurent</div>
+              <div class="testi-reviewer-role">Event Director, France</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right: Peek Card (next review partially visible, clipped by row overflow:hidden) -->
+      <div class="testi-peek-card" id="testiPeekCard">
+        <p class="testi-peek-text" id="testiPeekText">We ordered custom Mughal tents for our desert resort in Arizona.
+          The interior lining block print work blew our guests away.</p>
+        <div>
+          <div class="testi-peek-name" id="testiPeekName">Marcus Vance</div>
+          <div class="testi-peek-role" id="testiPeekRole">Resort Owner, USA</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ----------------------------------------------------
+       USP (THE DIFFERENCE)
+       ---------------------------------------------------- -->
+  <section class="section">
+    <div class="usp-header">
+      <span class="tagline">USP</span>
+      <h2 class="heading-md">The Difference Behind Every Tent We Create</h2>
+      <p class="text-desc">Why premium event planners and luxury resorts select Taluka's for high-end canvas
+        architecture.</p>
+    </div>
+
+    <div class="usp-grid">
+      <!-- USP 1 -->
+      <div class="usp-card">
+        <div class="usp-icon-wrapper">
+          <img src="assets/ITM/verify_7154252 1.png" alt="Reliability" class="usp-icon-img"
+            onerror="this.src='https://cdn-icons-png.flaticon.com/512/1161/1161388.png';">
+        </div>
+        <h4 class="usp-card-title">Reliability</h4>
+        <p class="usp-card-desc">We serve reliable & best quality easy-to-install tents</p>
+      </div>
+
+      <!-- USP 2 -->
+      <div class="usp-card">
+        <div class="usp-icon-wrapper">
+          <img src="assets/ITM/production_17200869 (1) 1.png" alt="Production Units" class="usp-icon-img"
+            onerror="this.src='https://cdn-icons-png.flaticon.com/512/2621/2621803.png';">
+        </div>
+        <h4 class="usp-card-title">Best Production Units</h4>
+        <p class="usp-card-desc">We are a leading supplier of tents across the Nation since 1980</p>
+      </div>
+
+      <!-- USP 3 -->
+      <div class="usp-card">
+        <div class="usp-icon-wrapper">
+          <img src="assets/ITM/tent_2463294 1.png" alt="Designer Units" class="usp-icon-img"
+            onerror="this.src='https://cdn-icons-png.flaticon.com/512/3031/3031771.png';">
+        </div>
+        <h4 class="usp-card-title">Best Designer Units</h4>
+        <p class="usp-card-desc">We deal in exquisite designs available in patterns and colors.</p>
+      </div>
+
+      <!-- USP 4 -->
+      <div class="usp-card">
+        <div class="usp-icon-wrapper">
+          <img src="assets/ITM/experience_11844129 1.png" alt="Quality Products" class="usp-icon-img"
+            onerror="this.src='https://cdn-icons-png.flaticon.com/512/1055/1055644.png';">
+        </div>
+        <h4 class="usp-card-title">Best Quality Products</h4>
+        <p class="usp-card-desc">We only use high-quality raw material and ensure high-end quality tents meet
+          international standards.</p>
+      </div>
+
+      <!-- USP 5 -->
+      <div class="usp-card">
+        <div class="usp-icon-wrapper">
+          <img src="assets/ITM/fabric_5892724 1.png" alt="Experts" class="usp-icon-img"
+            onerror="this.src='https://cdn-icons-png.flaticon.com/512/3135/3135715.png';">
+        </div>
+        <h4 class="usp-card-title">Team of Experts</h4>
+        <p class="usp-card-desc">We possess the best team of experts who can solve any problem related to the
+          installation & maintenance.</p>
+      </div>
+
+      <!-- USP 6 -->
+      <div class="usp-card">
+        <div class="usp-icon-wrapper">
+          <img src="assets/ITM/verify_7154252 1.png" alt="Satisfaction" class="usp-icon-img"
+            onerror="this.src='https://cdn-icons-png.flaticon.com/512/1161/1161388.png';">
+        </div>
+        <h4 class="usp-card-title">Customer Satisfaction</h4>
+        <p class="usp-card-desc">We ensure defect-free tents and follow on after-sale service, therefore, attaining
+          customer satisfaction.</p>
+      </div>
+
+      <!-- USP 7 -->
+      <div class="usp-card">
+        <div class="usp-icon-wrapper">
+          <img src="assets/ITM/tent_2463294 1.png" alt="All Purpose" class="usp-icon-img"
+            onerror="this.src='https://cdn-icons-png.flaticon.com/512/3031/3031771.png';">
+        </div>
+        <h4 class="usp-card-title">All Purpose Tents</h4>
+        <p class="usp-card-desc">We deal in different purposes tents such as wedding ceremonies, seminars, exhibitions &
+          hotels.</p>
+      </div>
+
+      <!-- USP 8 -->
+      <div class="usp-card">
+        <div class="usp-icon-wrapper">
+          <img src="assets/ITM/experience_11844129 1.png" alt="Ethical Service" class="usp-icon-img"
+            onerror="this.src='https://cdn-icons-png.flaticon.com/512/1055/1055644.png';">
+        </div>
+        <h4 class="usp-card-title">Ethical &amp; Timely Service</h4>
+        <p class="usp-card-desc">We ensure ethical & timely delivery service of your tents so that we build long-term
+          relationships with our clients.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ----------------------------------------------------
+       OUR BLOGS
+       ---------------------------------------------------- -->
+  <section class="section blog-section" id="blog">
+    <div class="blog-header">
+      <span class="tagline">Our Blogs</span>
+      <h2>Expert Insights From The<br>World Of Tents &amp; Events</h2>
+      <p class="text-desc" style="max-width: 800px; font-family: 'Bricolage Grotesque', sans-serif;">
+        With more than 3 decades of experience and in depth knowledge in developing, designing and supplying tents. We
+        are leading tent manufacturers in Jaipur, Rajasthan. With a focus on the India, UK, USA, Australia, and Canada,
+        we are among the top tent producers, exporters, and suppliers globally.
+      </p>
+    </div>
+
+    <div class="blog-carousel-container">
+      <div class="blog-track" id="blogTrack">
+        <!-- Blog 1 -->
+        <div class="blog-card-wrapper">
+          <div class="blog-card-flip">
+            <div class="blog-card-inner">
+              <div class="blog-card-front">
+                <img src="assets/tent (1).png" alt="How to Style Bell Tents">
+              </div>
+              <div class="blog-card-back">
+                <p class="blog-back-text">With more than 3 decades of experience and in depth knowledge in developing,
+                  designing and supplying tents. We are leading tent manufacturers in Jaipur, Rajasthan. With a focus on
+                  the India, UK, USA, Australia, and Canada, we are among the top tent producers, exporters, and
+                  suppliers globally.</p>
+                <button class="blog-story-btn trigger-inquiry">Read Full Story</button>
+              </div>
+            </div>
+          </div>
+          <h3 class="blog-title-under">How to Style Bell Tents for Cozy and Elegant Gatherings?</h3>
+        </div>
+
+        <!-- Blog 2 -->
+        <div class="blog-card-wrapper">
+          <div class="blog-card-flip">
+            <div class="blog-card-inner">
+              <div class="blog-card-front">
+                <img src="assets/tent (2).png" alt="How to Style Bell Tents">
+              </div>
+              <div class="blog-card-back">
+                <p class="blog-back-text">With more than 3 decades of experience and in depth knowledge in developing,
+                  designing and supplying tents. We are leading tent manufacturers in Jaipur, Rajasthan. With a focus on
+                  the India, UK, USA, Australia, and Canada, we are among the top tent producers, exporters, and
+                  suppliers globally.</p>
+                <button class="blog-story-btn trigger-inquiry">Read Full Story</button>
+              </div>
+            </div>
+          </div>
+          <h3 class="blog-title-under">How to Style Bell Tents for Cozy and Elegant Gatherings?</h3>
+        </div>
+
+        <!-- Blog 3 -->
+        <div class="blog-card-wrapper">
+          <div class="blog-card-flip">
+            <div class="blog-card-inner">
+              <div class="blog-card-front">
+                <img src="assets/tent (3).png" alt="How to Style Bell Tents">
+              </div>
+              <div class="blog-card-back">
+                <p class="blog-back-text">With more than 3 decades of experience and in depth knowledge in developing,
+                  designing and supplying tents. We are leading tent manufacturers in Jaipur, Rajasthan. With a focus on
+                  the India, UK, USA, Australia, and Canada, we are among the top tent producers, exporters, and
+                  suppliers globally.</p>
+                <button class="blog-story-btn trigger-inquiry">Read Full Story</button>
+              </div>
+            </div>
+          </div>
+          <h3 class="blog-title-under">How to Style Bell Tents for Cozy and Elegant Gatherings?</h3>
+        </div>
+
+        <!-- Blog 4 -->
+        <div class="blog-card-wrapper">
+          <div class="blog-card-flip">
+            <div class="blog-card-inner">
+              <div class="blog-card-front">
+                <img src="assets/tent (1).png" alt="How to Style Bell Tents">
+              </div>
+              <div class="blog-card-back">
+                <p class="blog-back-text">With more than 3 decades of experience and in depth knowledge in developing,
+                  designing and supplying tents. We are leading tent manufacturers in Jaipur, Rajasthan. With a focus on
+                  the India, UK, USA, Australia, and Canada, we are among the top tent producers, exporters, and
+                  suppliers globally.</p>
+                <button class="blog-story-btn trigger-inquiry">Read Full Story</button>
+              </div>
+            </div>
+          </div>
+          <h3 class="blog-title-under">How to Style Bell Tents for Cozy and Elegant Gatherings?</h3>
+        </div>
+
+        <!-- Blog 5 -->
+        <div class="blog-card-wrapper">
+          <div class="blog-card-flip">
+            <div class="blog-card-inner">
+              <div class="blog-card-front">
+                <img src="assets/tent (2).png" alt="How to Style Bell Tents">
+              </div>
+              <div class="blog-card-back">
+                <p class="blog-back-text">With more than 3 decades of experience and in depth knowledge in developing,
+                  designing and supplying tents. We are leading tent manufacturers in Jaipur, Rajasthan. With a focus on
+                  the India, UK, USA, Australia, and Canada, we are among the top tent producers, exporters, and
+                  suppliers globally.</p>
+                <button class="blog-story-btn trigger-inquiry">Read Full Story</button>
+              </div>
+            </div>
+          </div>
+          <h3 class="blog-title-under">How to Style Bell Tents for Cozy and Elegant Gatherings?</h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- Centered slider chevron controls -->
+    <div class="blog-controls">
+      <button class="blog-arrow" id="blogPrev"><i class="fa-solid fa-angle-left"></i></button>
+      <button class="blog-arrow" id="blogNext"><i class="fa-solid fa-angle-right"></i></button>
+    </div>
+  </section>
+
+  <!-- ----------------------------------------------------
+       GALLERY & VIDEO MODAL
+       -------------------------------------------------- -->
+  <section class="section" style="padding-left: 0; padding-right: 0;">
+    <div class="gallery-header">
+      <span class="tagline">Gallery</span>
+      <h2 class="heading-md">Experience The Magic Through Our Lens</h2>
+      <p class="text-desc">Browse photos of finished client projects, custom production setups, and luxury structures in
+        action.</p>
+    </div>
+
+    <div class="gallery-collage">
+      <!-- Column 1 (Tall Portrait) -->
+      <div class="gallery-col gallery-col-tall">
+        <div class="gallery-item">
+          <img src="assets/tent (1).png" alt="Black Scalloped Luxury Tent at Night">
+        </div>
+      </div>
+
+      <!-- Column 2 (Split Stacked) -->
+      <div class="gallery-col gallery-col-split">
+        <!-- Item 2A (Red print canvas with text overlay) -->
+        <div class="gallery-item">
+          <img src="assets/0S5A7357 4.png" alt="Traditional Block Printed Inner Canvas">
+          <div class="gallery-overlay-box">
+            <h4>Crafted Parasols</h4>
+            <p>for Elegant Spaces</p>
+          </div>
+        </div>
+        <!-- Item 2B (White parasol garden setup) -->
+        <div class="gallery-item">
+          <img src="assets/22eed9b4bfa8e10afdf56d07b2b929b3c8e67fd7.png" alt="White Luxury Parasol Garden Lounge">
+        </div>
+      </div>
+
+      <!-- Column 3 (Tall Portrait - Video Item) -->
+      <div class="gallery-col gallery-col-tall">
+        <div class="gallery-item video-gallery-item" style="height: 100%;">
+          <video autoplay loop muted playsinline class="gallery-video-inline"
+            style="width: 100%; height: 100%; object-fit: cover; display: block;">
+            <source src="assets/download.mp4" type="video/mp4">
+            <source src="assets/download (2).mp4" type="video/mp4">
+            Your browser does not support HTML video.
+          </video>
+          <div class="gallery-play-indicator"
+            style="position: absolute; bottom: 20px; left: 20px; color: #fff; background: rgba(0, 0, 0, 0.4); width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; pointer-events: none; z-index: 3;">
+            <i class="fa-solid fa-play"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column 4 (Split Stacked) -->
+      <div class="gallery-col gallery-col-split">
+        <!-- Item 4A (Green/white striped canopy at night) -->
+        <div class="gallery-item">
+          <img src="assets/tent (2).png" alt="Green and White Striped Canopy at Night">
+        </div>
+        <!-- Item 4B (Blue floral parasol canopy interior) -->
+        <div class="gallery-item">
+          <img src="assets/8d4999915eedcf44a754faa77a8a57ff452b3228.png" alt="Inside View of Blue Canopy with Stars">
+        </div>
+      </div>
+
+      <!-- Column 5 (Tall Portrait with Text Banner) -->
+      <div class="gallery-col gallery-col-tall">
+        <div class="gallery-item">
+          <img src="assets/tent (3).png" alt="Large Illuminated Wedding Marquee Tent at Night">
+          <div class="gallery-text-banner">
+            <span>40ft x 100ft Double Deck</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Video Player Lightbox Modal -->
+  <div class="video-modal" id="videoModal">
+    <div class="video-container">
+      <i class="fa-solid fa-xmark close-video-modal" id="closeVideoBtn"></i>
+      <video id="galleryVideo" controls width="100%">
+        <!-- Tries download.mp4 first, falls back to download (2).mp4 if needed -->
+        <source src="assets/download.mp4" type="video/mp4">
+        <source src="assets/download (2).mp4" type="video/mp4">
+        Your browser does not support HTML video.
+      </video>
+    </div>
+  </div>
+
+  <!-- ----------------------------------------------------
+       EXPERT BANNER (CTA)
+       ---------------------------------------------------- -->
+  <section class="expert-banner" style="background-image: url('assets/4eeeec9df4df3cce6c55a680330c91ede97998a7.jpg');">
+    <div class="expert-card">
+      <h2 class="expert-card-title">EXPERTS</h2>
+      <p class="expert-card-subtitle">TRANSFORM FOR YOU AS YOU WANT</p>
+      <button class="expert-card-btn trigger-inquiry">Lets Discuss Your Idea</button>
+    </div>
+  </section>
+
+  <!-- ----------------------------------------------------
+       FOOTER
+       ---------------------------------------------------- -->
+  <footer class="footer" id="contact">
+    <div class="footer-grid">
+      <!-- Col 1 -->
+      <div class="footer-col" style="grid-column: span 1.2;">
+        <img src="assets/Group.png" alt="Taluka's Logo" class="footer-logo"
+          onerror="this.style.display='none'; document.getElementById('footerTextLogo').style.display='block';">
+        <h3 id="footerTextLogo" class="serif-font"
+          style="display:none; font-size: 1.8rem; color: #c5a880; margin-bottom: 20px; font-weight:700;">TALUKA'S</h3>
+        <p class="footer-about-text">
+          Leading Indian manufacturers, suppliers, and exporters of heavy-duty, artisan handcrafted cotton canvas luxury
+          tents. Serving events, glamping resorts, and premium hotels across USA, UK, and Australia since 1980.
+        </p>
+        <div class="footer-badges">
+          <div class="footer-badge">ISO<br>9001</div>
+          <div class="footer-badge">SINCE<br>1980</div>
+          <div class="footer-badge">HAND<br>MADE</div>
+        </div>
+      </div>
+
+      <!-- Col 2 -->
+      <div class="footer-col">
+        <h4 class="footer-col-title">Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#about" class="footer-link">About Us</a></li>
+          <li><a href="#tents" class="footer-link">Our Products</a></li>
+          <li><a href="#locations" class="footer-link">Global Delivery</a></li>
+          <li><a href="#blog" class="footer-link">Resources & Blog</a></li>
+          <li><a href="#accessories" class="footer-link">Tent Accessories</a></li>
+          <li><a href="#contact" class="footer-link trigger-inquiry">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 3 -->
+      <div class="footer-col">
+        <h4 class="footer-col-title">Products</h4>
+        <ul class="footer-links">
+          <li><a href="#tents" class="footer-link">Luxury Tents</a></li>
+          <li><a href="#tents" class="footer-link">Garden Parasols</a></li>
+          <li><a href="#tents" class="footer-link">Swiss Cottage Tents</a></li>
+          <li><a href="#tents" class="footer-link">Event Marquees</a></li>
+          <li><a href="#tents" class="footer-link">Mughal Canopies</a></li>
+          <li><a href="#tents" class="footer-link">Safari Glamping Tents</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 4 -->
+      <div class="footer-col">
+        <h4 class="footer-col-title">Accessories</h4>
+        <ul class="footer-links">
+          <li><a href="#accessories" class="footer-link">Artisan Tassels</a></li>
+          <li><a href="#accessories" class="footer-link">Elegant Valances</a></li>
+          <li><a href="#accessories" class="footer-link">Cotton Block Prints</a></li>
+          <li><a href="#accessories" class="footer-link">Organic Dyes</a></li>
+          <li><a href="#accessories" class="footer-link">Carved Finials</a></li>
+          <li><a href="#accessories" class="footer-link">Bamboo Support Frames</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 5 -->
+      <div class="footer-col" style="grid-column: span 1.2;">
+        <h4 class="footer-col-title">Get In Touch</h4>
+        <div class="footer-contact-item">
+          <i class="fa-solid fa-location-dot"></i>
+          <span>Store 127, The Rambagh Palace Hotel, Bhawani Singh Road, Jaipur, Rajasthan, India</span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fa-solid fa-phone"></i>
+          <span>+91 9799990870</span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fa-solid fa-envelope"></i>
+          <span>info@indiantentmanufacturer.com</span>
+        </div>
+
+        <h4 class="footer-col-title" style="margin-top: 25px; margin-bottom: 15px; padding-bottom: 0;">Follow Us</h4>
+        <div class="footer-socials">
+          <a href="#" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="fa-brands fa-pinterest-p"></i></a>
+          <a href="#" class="social-icon"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" class="social-icon"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span class="copyright">&copy; 2026 Taluka's. All Rights Reserved. Designed with Royal Heritage &amp;
+        Precision.</span>
+      <div class="footer-links" style="flex-direction: row; gap: 20px;">
+        <a href="#" class="footer-link" style="font-size: 0.8rem;">Terms of Service</a>
+        <a href="#" class="footer-link" style="font-size: 0.8rem;">Privacy Policy</a>
+        <a href="#" class="footer-link" style="font-size: 0.8rem;">Cookie Preferences</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ----------------------------------------------------
+       INQUIRY POPUP FORM MODAL
+       ---------------------------------------------------- -->
+  <div class="inquiry-modal" id="inquiryModal">
+    <div class="inquiry-card">
+      <i class="fa-solid fa-xmark close-inquiry-modal" id="closeInquiryBtn"></i>
+      <h3 class="inquiry-title serif-font">Request A Bespoke Quote</h3>
+      <p class="inquiry-subtitle">Discuss your dimensions, motif ideas, and timeline. Our experts respond in under 12
+        hours.</p>
+
+      <form id="inquiryForm"
+        onsubmit="event.preventDefault(); alert('Thank you for your interest! Our design coordinators will get back to you shortly.'); document.getElementById('inquiryModal').classList.remove('active');">
+        <div class="form-group">
+          <label class="form-label" for="clientName">Full Name</label>
+          <input type="text" id="clientName" class="form-input" placeholder="e.g. Eleanor Vance" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="clientEmail">Email Address</label>
+          <input type="email" id="clientEmail" class="form-input" placeholder="name@domain.com" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="clientPhone">Phone Number</label>
+          <input type="tel" id="clientPhone" class="form-input" placeholder="e.g. +1 (555) 019-2834" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="tentType">Interested Product</label>
+          <select id="tentType" class="form-input" style="height: 50px;">
+            <option value="wedding">Wedding Canopy Tents</option>
+            <option value="parasols">Garden Parasols Umbrellas</option>
+            <option value="glamping">Safari Glamping Resort Tents</option>
+            <option value="custom">Bespoke Custom Canvas Work</option>
+            <option value="accessories">Tent Accessories (Tassels/Valances)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="clientMessage">Project Details &amp; Custom Requirements</label>
+          <textarea id="clientMessage" class="form-input"
+            placeholder="Tell us about your event theme, required dimensions, or customization preferences..."
+            required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-gold" style="width: 100%; border: none;">Submit Inquiry</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ----------------------------------------------------
+       INTERACTIVE JAVASCRIPT
+       ---------------------------------------------------- -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+
+      // --- STICKY HEADER ---
+      const header = document.getElementById('mainHeader');
+      window.addEventListener('scroll', function () {
+        if (window.scrollY > 100) {
+          header.classList.add('sticky');
+        } else {
+          header.classList.remove('sticky');
+        }
+      });
+
+      // --- HERO IMAGE CAROUSEL ---
+      const slides = document.querySelectorAll('.hero-slider .slide');
+      const prevBtn = document.getElementById('heroPrev');
+      const nextBtn = document.getElementById('heroNext');
+      let currentSlide = 0;
+      let slideTimer;
+
+      function showSlide(index) {
+        slides.forEach(slide => slide.classList.remove('active'));
+
+        currentSlide = (index + slides.length) % slides.length;
+        slides[currentSlide].classList.add('active');
+
+        // Reset auto slider timer
+        resetSlideTimer();
+      }
+
+      function nextSlide() {
+        showSlide(currentSlide + 1);
+      }
+
+      function prevSlide() {
+        showSlide(currentSlide - 1);
+      }
+
+      function resetSlideTimer() {
+        clearInterval(slideTimer);
+        slideTimer = setInterval(nextSlide, 6000); // Change image every 6 seconds
+      }
+
+      if (prevBtn && nextBtn) {
+        prevBtn.addEventListener('click', prevSlide);
+        nextBtn.addEventListener('click', nextSlide);
+      }
+      resetSlideTimer();
+
+      // --- TENT CATEGORIES CAROUSEL ---
+      const catTrack = document.getElementById('categoriesTrack');
+      const catPrev = document.getElementById('catPrev');
+      const catNext = document.getElementById('catNext');
+      let catPanels = document.querySelectorAll('.category-panel');
+      let catIndex = 3; // Start at the first original panel (index 3)
+      let isTransitioning = false;
+
+      function updateCatCarousel(withTransition = true) {
+        if (!catTrack || catPanels.length === 0) return;
+
+        catTrack.style.transition = withTransition ? 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)' : 'none';
+
+        if (window.innerWidth > 992) {
+          catTrack.style.transform = `translateX(calc(8vw - ${catIndex * 28}vw))`;
+        } else {
+          const panelWidth = catPanels[0].getBoundingClientRect().width;
+          catTrack.style.transform = `translateX(-${catIndex * panelWidth}px)`;
+        }
+
+        // Set active class for the centered panel overlay
+        catPanels.forEach(panel => panel.classList.remove('active'));
+        let activeIdx = catIndex + 1; // Middle card is index + 1
+        if (window.innerWidth <= 992) {
+          activeIdx = catIndex;
+        }
+        if (catPanels[activeIdx]) {
+          catPanels[activeIdx].classList.add('active');
+        } else if (catPanels[catIndex]) {
+          catPanels[catIndex].classList.add('active');
+        }
+      }
+
+      catTrack.addEventListener('transitionend', function () {
+        isTransitioning = false;
+
+        // Loop boundary resets (desktop uses indices 3 to 7 as original, 0,1,2 and 8,9,10 as clones)
+        if (catIndex >= 8) {
+          catIndex = 3;
+          updateCatCarousel(false); // jump instantly without animation
+        } else if (catIndex <= 2) {
+          catIndex = 7;
+          updateCatCarousel(false); // jump instantly without animation
+        }
+      });
+
+      if (catNext && catPrev) {
+        catNext.addEventListener('click', function () {
+          if (isTransitioning) return;
+          isTransitioning = true;
+          catIndex++;
+          updateCatCarousel(true);
+        });
+
+        catPrev.addEventListener('click', function () {
+          if (isTransitioning) return;
+          isTransitioning = true;
+          catIndex--;
+          updateCatCarousel(true);
+        });
+      }
+
+      window.addEventListener('resize', function () {
+        updateCatCarousel(false);
+      });
+
+      // Initialize starting position
+      setTimeout(function () {
+        updateCatCarousel(false);
+      }, 200);
+
+      // --- BEFORE / AFTER INSTALLATION SLIDER ---
+      const baSliderInput = document.getElementById('baSliderInput');
+      const installationSlider = document.getElementById('installationSlider');
+
+      if (baSliderInput && installationSlider) {
+        baSliderInput.addEventListener('input', function (e) {
+          const value = e.target.value;
+          installationSlider.style.setProperty('--slider-pos', `${value}%`);
+        });
+      }
+
+      // --- TESTIMONIALS SLIDER ---
+      const testiSlides = document.querySelectorAll('.testi-slide-inner');
+      const peekCard = document.getElementById('testiPeekCard');
+      let currentTesti = 0;
+      const TOTAL_TESTI = testiSlides.length;
+
+      // Peek card data to update when navigating
+      const peekData = [
+        { counter: '02', text: 'We ordered custom Mughal tents for our desert resort in Arizona. The interior lining block print work blew our guests away.', name: 'Marcus Vance', role: 'Resort Owner, USA' },
+        { counter: '03', text: 'The team customized every detail of our wedding canopies from the valance scallop shape to the organic gold dye on tassels.', name: 'Elena Rostova', role: 'Wedding Designer, UK' },
+        { counter: '04', text: 'Outstanding craftsmanship and exceptional attention to detail. Every tent is a work of art. Our glamping resort guests constantly comment on how beautiful and unique the structures are.', name: 'James Harrington', role: 'Glamping Resort Owner, UK' },
+        { counter: '05', text: 'Delivered on time, on budget, and beyond expectations. The bespoke Block Print Safari tents arrived perfectly packed and exceeded every specification.', name: 'Sophia Laurent', role: 'Event Director, France' },
+        { counter: '01', text: 'Beautiful tents and tireless service from Swati Taluka. The follow-up during the process of choosing and designing the tents was always fantastic!', name: 'Rita Palma', role: 'Photographer' }
+      ];
+
+      function updatePeekCard(nextIndex) {
+        const data = peekData[nextIndex];
+        if (!data) return;
+        const peekText = document.getElementById('testiPeekText');
+        const peekName = document.getElementById('testiPeekName');
+        const peekRole = document.getElementById('testiPeekRole');
+        if (peekText) peekText.textContent = data.text;
+        if (peekName) peekName.textContent = data.name;
+        if (peekRole) peekRole.textContent = data.role;
+      }
+
+      function showTestimonial(index) {
+        testiSlides.forEach(slide => slide.classList.remove('active'));
+        currentTesti = (index + TOTAL_TESTI) % TOTAL_TESTI;
+        testiSlides[currentTesti].classList.add('active');
+        const nextIdx = (currentTesti + 1) % TOTAL_TESTI;
+        updatePeekCard(nextIdx);
+      }
+
+      // Attach click handlers to all prev/next button pairs
+      for (let i = 1; i <= 5; i++) {
+        const suffix = i === 1 ? '' : String(i);
+        const prevBtn = document.getElementById('testiPrev' + suffix);
+        const nextBtn = document.getElementById('testiNext' + suffix);
+        if (prevBtn) prevBtn.addEventListener('click', () => showTestimonial(currentTesti - 1));
+        if (nextBtn) nextBtn.addEventListener('click', () => showTestimonial(currentTesti + 1));
+      }
+
+      // --- VIDEO MODAL ---
+      const playVideoBtn = document.getElementById('playVideoBtn');
+      const videoModal = document.getElementById('videoModal');
+      const closeVideoBtn = document.getElementById('closeVideoBtn');
+      const galleryVideo = document.getElementById('galleryVideo');
+
+      if (playVideoBtn && videoModal && closeVideoBtn && galleryVideo) {
+        playVideoBtn.addEventListener('click', function () {
+          videoModal.classList.add('active');
+          galleryVideo.play();
+        });
+
+        closeVideoBtn.addEventListener('click', function () {
+          videoModal.classList.remove('active');
+          galleryVideo.pause();
+          galleryVideo.currentTime = 0; // reset
+        });
+
+        // Close when clicking outside content
+        videoModal.addEventListener('click', function (e) {
+          if (e.target === videoModal) {
+            videoModal.classList.remove('active');
+            galleryVideo.pause();
+            galleryVideo.currentTime = 0;
+          }
+        });
+      }
+
+      // --- INQUIRY MODAL POPUP ---
+      const inquiryModal = document.getElementById('inquiryModal');
+      const closeInquiryBtn = document.getElementById('closeInquiryBtn');
+      const triggerButtons = document.querySelectorAll('.trigger-inquiry');
+
+      if (inquiryModal && closeInquiryBtn) {
+        triggerButtons.forEach(btn => {
+          btn.addEventListener('click', function (e) {
+            e.preventDefault();
+            inquiryModal.classList.add('active');
+          });
+        });
+
+        closeInquiryBtn.addEventListener('click', function () {
+          inquiryModal.classList.remove('active');
+        });
+
+        // Close on overlay click
+        inquiryModal.addEventListener('click', function (e) {
+          if (e.target === inquiryModal) {
+            inquiryModal.classList.remove('active');
+          }
+        });
+      }
+
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', function () {
+          inquiryModal.classList.add('active');
+        });
+      }
+
+      // --- BLOGS CAROUSEL ---
+      const blogTrack = document.getElementById('blogTrack');
+      const blogPrev = document.getElementById('blogPrev');
+      const blogNext = document.getElementById('blogNext');
+      let blogIndex = 0;
+
+      function updateBlogCarousel() {
+        if (!blogTrack) return;
+        const cards = blogTrack.querySelectorAll('.blog-card-wrapper');
+        if (cards.length === 0) return;
+
+        let cardsVisible = 3;
+        if (window.innerWidth <= 992 && window.innerWidth > 768) {
+          cardsVisible = 2;
+        } else if (window.innerWidth <= 768) {
+          cardsVisible = 1;
+        }
+
+        const maxIndex = cards.length - cardsVisible;
+        if (blogIndex > maxIndex) blogIndex = maxIndex;
+        if (blogIndex < 0) blogIndex = 0;
+
+        const cardWidth = cards[0].getBoundingClientRect().width;
+        const gap = 30; // matching CSS gap
+        const amountToMove = blogIndex * (cardWidth + gap);
+        blogTrack.style.transform = `translateX(-${amountToMove}px)`;
+      }
+
+      if (blogPrev && blogNext) {
+        blogPrev.addEventListener('click', function () {
+          const cards = blogTrack.querySelectorAll('.blog-card-wrapper');
+          let cardsVisible = 3;
+          if (window.innerWidth <= 992 && window.innerWidth > 768) {
+            cardsVisible = 2;
+          } else if (window.innerWidth <= 768) {
+            cardsVisible = 1;
+          }
+          const maxIndex = cards.length - cardsVisible;
+
+          if (blogIndex > 0) {
+            blogIndex--;
+          } else {
+            blogIndex = maxIndex;
+          }
+          updateBlogCarousel();
+        });
+        blogNext.addEventListener('click', function () {
+          const cards = blogTrack.querySelectorAll('.blog-card-wrapper');
+          let cardsVisible = 3;
+          if (window.innerWidth <= 992 && window.innerWidth > 768) {
+            cardsVisible = 2;
+          } else if (window.innerWidth <= 768) {
+            cardsVisible = 1;
+          }
+          const maxIndex = cards.length - cardsVisible;
+
+          if (blogIndex < maxIndex) {
+            blogIndex++;
+          } else {
+            blogIndex = 0;
+          }
+          updateBlogCarousel();
+        });
+
+        // Initial setup
+        setTimeout(updateBlogCarousel, 200);
+        window.addEventListener('resize', updateBlogCarousel);
+      }
+
+      // --- SCROLLING ROLLING COUNTER ---
+      const statsNumbers = document.querySelectorAll('.about-stat-num');
+
+      statsNumbers.forEach(stat => {
+        const text = stat.textContent.trim();
+        // Extract number and suffix
+        const numMatch = text.match(/^(\d+)(.*)$/);
+        if (!numMatch) return;
+
+        const numStr = numMatch[1];
+        const suffix = numMatch[2];
+        const digits = numStr.split('');
+
+        // Clear original text
+        stat.innerHTML = '';
+
+        // Create rolling counter container
+        const counterWrapper = document.createElement('div');
+        counterWrapper.className = 'rolling-counter';
+
+        const reels = [];
+
+        // Create reels for each digit
+        digits.forEach((digit, idx) => {
+          const digitCol = document.createElement('div');
+          digitCol.className = 'digit-col';
+
+          const digitReel = document.createElement('div');
+          digitReel.className = 'digit-reel';
+
+          // Stagger delays from left to right
+          digitReel.style.transitionDelay = `${idx * 0.15}s`;
+
+          // Add 0-9 twice to make it spin through a full sequence
+          for (let cycle = 0; cycle < 2; cycle++) {
+            for (let i = 0; i <= 9; i++) {
+              const span = document.createElement('span');
+              span.textContent = i;
+              digitReel.appendChild(span);
+            }
+          }
+
+          digitCol.appendChild(digitReel);
+          counterWrapper.appendChild(digitCol);
+
+          reels.push({
+            el: digitReel,
+            val: parseInt(digit, 10)
+          });
+        });
+
+        // Add suffix
+        if (suffix) {
+          const suffixSpan = document.createElement('span');
+          suffixSpan.className = 'counter-suffix';
+          suffixSpan.textContent = suffix;
+          counterWrapper.appendChild(suffixSpan);
+        }
+
+        stat.appendChild(counterWrapper);
+
+        // Intersection Observer to trigger when visible
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              // Trigger spin
+              setTimeout(() => {
+                reels.forEach(reel => {
+                  // Translate to the second cycle of that digit (digit + 10)
+                  const offset = (reel.val + 10) * 5; // 20 items total, each is 5% height
+                  reel.el.style.transform = `translateY(-${offset}%)`;
+                });
+              }, 100);
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+
+        observer.observe(stat);
+      });
+    });
+  </script>
+  <!-- Code injected by live-server -->
+  <script>
+    // <![CDATA[  <-- For SVG support
+    if ('WebSocket' in window) {
+      (function () {
+        function refreshCSS() {
+          var sheets = [].slice.call(document.getElementsByTagName("link"));
+          var head = document.getElementsByTagName("head")[0];
+          for (var i = 0; i < sheets.length; ++i) {
+            var elem = sheets[i];
+            var parent = elem.parentElement || head;
+            parent.removeChild(elem);
+            var rel = elem.rel;
+            if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+              var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+              elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+            }
+            parent.appendChild(elem);
+          }
+        }
+        var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+        var address = protocol + window.location.host + window.location.pathname + '/ws';
+        var socket = new WebSocket(address);
+        socket.onmessage = function (msg) {
+          if (msg.data == 'reload') window.location.reload();
+          else if (msg.data == 'refreshcss') refreshCSS();
+        };
+        if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+          console.log('Live reload enabled.');
+          sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+        }
+      })();
+    }
+    else {
+      console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+    }
+    // ]]>
+  </script>
+</body>
+
+</html>
