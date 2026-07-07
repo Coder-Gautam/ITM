@@ -93,7 +93,7 @@
        REUSABLE UTILITIES
        ---------------------------------------------------- */
     .section {
-      padding: 100px 5% 80px 5%;
+      padding: 80px 5% 80px 5%;
       position: relative;
     }
 
@@ -149,11 +149,11 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 14px 28px;
-      font-size: 16px;
+      padding: 14px 22px;
+      font-size: 14px;
       font-weight: 600;
       letter-spacing: 1px;
-      text-transform: uppercase;
+      text-transform: capitalize;
       border: 2px solid transparent;
       cursor: pointer;
       transition: var(--transition);
@@ -229,6 +229,21 @@
       border-color: var(--gold-primary);
     }
 
+    /* Image Arrow Helpers */
+    .btn-arrow-img {
+      width: 14px;
+      height: auto;
+      margin-left: 8px;
+      vertical-align: middle;
+      display: inline-block;
+      transition: transform 0.3s ease;
+    }
+
+    a:hover .btn-arrow-img,
+    button:hover .btn-arrow-img {
+      transform: translateX(4px);
+    }
+
     /* ----------------------------------------------------
        HEADER / NAVIGATION
        ---------------------------------------------------- */
@@ -242,8 +257,24 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.6) 50%, rgba(255, 255, 255, 0) 100%);
       transition: var(--transition);
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 220px;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.75) 50%, rgba(255, 255, 255, 0) 100%);
+      z-index: -1;
+      pointer-events: none;
+      transition: var(--transition);
+    }
+
+    .header.sticky::before {
+      display: none;
     }
 
     .header.sticky {
@@ -758,8 +789,6 @@
     }
 
     .hero-arrow-btn {
-      color: #ffffff;
-      font-size: 2.2rem;
       cursor: pointer;
       transition: var(--transition);
       opacity: 0.7;
@@ -772,9 +801,14 @@
       height: 40px;
     }
 
+    .hero-arrow-btn img {
+      width: 24px;
+      height: auto;
+      transition: var(--transition);
+    }
+
     .hero-arrow-btn:hover {
       opacity: 1;
-      color: var(--gold-primary);
       transform: scale(1.15);
     }
 
@@ -925,7 +959,7 @@
 
     .features-title-blue {
       font-size: 18px;
-      font-weight: 700;
+      font-weight: 700 !important;
       color: #404093;
       text-transform: uppercase;
       letter-spacing: 2px;
@@ -1070,7 +1104,7 @@
       position: absolute;
       top: 0;
       height: 100%;
-      width: 8vw;
+      width: 14vw;
       z-index: 10;
       pointer-events: none;
       transition: opacity 0.3s ease;
@@ -1091,14 +1125,14 @@
       gap: 0;
       transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
       width: max-content;
-      transform: translateX(8vw);
+      transform: translateX(14vw);
       /* Desktop offset */
     }
 
     .category-panel {
-      width: 28vw;
+      width: 24vw;
       /* Desktop card width */
-      height: 520px;
+      height: 600px;
       position: relative;
       overflow: hidden;
       flex-shrink: 0;
@@ -1160,17 +1194,23 @@
     }
 
     .carousel-chevron {
-      color: var(--gold-primary);
-      font-size: 2.2rem;
       cursor: pointer;
       opacity: 0.7;
       transition: var(--transition);
       user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .carousel-chevron img {
+      width: 26px;
+      height: auto;
+      transition: var(--transition);
     }
 
     .carousel-chevron:hover {
       opacity: 1;
-      color: var(--gold-dark);
       transform: scale(1.15);
     }
 
@@ -1547,6 +1587,11 @@
       color: #ffffff;
     }
 
+    .ba-slider-input:hover~.ba-slider-handle .ba-slider-button img,
+    .ba-slider-input:active~.ba-slider-handle .ba-slider-button img {
+      filter: invert(1) brightness(2);
+    }
+
     /* Labels */
     .ba-label {
       position: absolute;
@@ -1603,7 +1648,7 @@
     }
 
     .installation-cta-text {
-      max-width: 800px;
+      max-width: 1200px;
       display: flex;
       flex-direction: column;
       gap: 15px;
@@ -1776,7 +1821,7 @@
     /* Geographic positions mapped precisely relative to 999px map width */
     .m-canada {
       top: 30%;
-      left: 22%;
+      left: 15%;
     }
 
     .m-usa {
@@ -1790,8 +1835,11 @@
     }
 
     .m-france {
-      top: 36%;
-      left: 48%;
+      top: 30%;
+      left: 57%;
+      display: flex;
+      flex-direction: row;
+      gap: 15px;
     }
 
     .m-uae {
@@ -1800,8 +1848,8 @@
     }
 
     .m-australia {
-      top: 76.5%;
-      left: 82.5%;
+      top: 80.5%;
+      left: 83.5%;
     }
 
     @media (max-width: 768px) {
@@ -1829,26 +1877,60 @@
       }
     }
 
-    /* Floating Badges Bottom Right (Dynamic Country Panel) */
+    /* Floating Badges (Nested Inside each Country Marker) */
     .map-floating-badges {
       position: absolute;
-      right: -60px;
-      bottom: 40px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      z-index: 5;
+      gap: 8px;
+      z-index: 20;
       /* hidden by default, shown by JS */
       opacity: 0;
       pointer-events: none;
-      transform: translateX(10px);
-      transition: opacity 0.25s ease, transform 0.25s ease;
+      transition: opacity 0.2s ease;
+
+      /* Default position: next to the marker */
+      top: -10px;
+      left: 100%;
+      margin-left: 20px;
+      align-items: flex-start;
     }
 
     .map-floating-badges.country-panel-visible {
       opacity: 1;
       pointer-events: all;
-      transform: translateX(0);
+    }
+
+    /* Individual country positions for the floating badges - feel free to adjust these! */
+    .m-canada .map-floating-badges {
+      left: 0;
+      top: -80px;
+    }
+
+    .m-usa .map-floating-badges {
+      /* e.g. top: -10px; left: 100%; */
+    }
+
+    .m-uk .map-floating-badges {
+      left: -100px;
+      top: -130px;
+    }
+
+    .m-france .map-floating-badges {
+      /* e.g. top: -10px; left: 100%; */
+    }
+
+    .m-uae .map-floating-badges {
+      /* e.g. top: -10px; left: 100%; */
+    }
+
+    .m-australia .map-floating-badges {
+      left: auto;
+      right: -100px;
+      margin-left: 0;
+      margin-right: 20px;
+      align-items: flex-end;
+      top: -200px;
     }
 
     .loc-badge-floating {
@@ -1869,7 +1951,6 @@
       font-weight: 500;
       color: var(--text-dark);
       width: fit-content;
-      align-self: flex-end;
       text-decoration: none;
       white-space: nowrap;
     }
@@ -1893,23 +1974,30 @@
 
     @media (max-width: 768px) {
       .map-floating-badges {
-        position: relative;
-        right: auto;
-        bottom: auto;
-        margin-top: 30px;
-        display: flex;
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: center;
-        width: 100%;
-        gap: 10px;
+        display: none !important;
+      }
+
+      .map-floating-badges.country-panel-visible {
+        display: flex !important;
+        position: absolute !important;
+        left: 0 !important;
+        right: 0 !important;
+        top: auto !important;
+        bottom: -70px !important;
+        margin: 0 !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        width: 100% !important;
+        gap: 10px !important;
         opacity: 1 !important;
         pointer-events: all !important;
+        z-index: 25 !important;
         transform: none !important;
       }
 
       .loc-badge-floating {
-        align-self: center;
+        align-self: center !important;
       }
     }
 
@@ -1933,62 +2021,81 @@
     .testi-cards-row {
       display: flex;
       align-items: stretch;
-      gap: 0;
+      gap: 8px;
       overflow: hidden;
       margin: 0 auto;
-      height: 380px;
+      height: 320px;
     }
 
     /* Google Rating Card */
     .testi-google-card {
       flex: 0 0 240px;
       background: #ffffff;
-      border: 1px solid rgba(0, 0, 0, 0.07);
       border-radius: 0;
-      padding: 48px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: space-between;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    .testi-google-top {
+      padding: 40px 24px 30px 24px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
+      gap: 12px;
       text-align: center;
     }
 
+    .testi-google-bottom {
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
+      padding: 18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #ffffff;
+    }
+
     .testi-rating-num {
-      font-size: 5.5rem;
+      font-size: 5rem;
       font-weight: 800;
-      color: var(--text-dark);
+      color: #1c1614;
       line-height: 1;
       font-family: 'Bricolage Grotesque', sans-serif;
       letter-spacing: -2px;
     }
 
     .testi-stars {
-      color: #f59e0b;
-      font-size: 1.4rem;
+      color: #F5C518;
+      /* Sharp gold-yellow */
+      font-size: 1.25rem;
       display: flex;
-      gap: 4px;
+      gap: 5px;
       margin: 4px 0;
     }
 
     .testi-rating-label {
-      font-size: 0.82rem;
-      color: var(--text-muted);
+      font-size: 16px;
+      color: #1c1614;
+      font-weight: 500;
       line-height: 1.4;
-      margin-top: 4px;
+      font-family: 'Bricolage Grotesque', sans-serif;
     }
 
     .testi-google-logo {
-      margin-top: 24px;
-      height: 30px;
+      height: 35px;
       width: auto;
+      filter: brightness(0);
+      /* Turn the logo solid monochrome black */
+      opacity: 0.95;
     }
 
     /* Active Review Card */
     .testi-review-card {
       flex: 1 1 auto;
       background: #ffffff;
-      border: 1px solid rgba(0, 0, 0, 0.07);
       border-left: none;
       border-radius: 0;
       position: relative;
@@ -2020,7 +2127,7 @@
     /* Narrow left column: counter + arrows */
     .testi-slide-left {
       flex: 0 0 130px;
-      padding: 44px 30px 40px 44px;
+      padding: 40px 20px 40px 34px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -2029,7 +2136,7 @@
     /* Wide right column: review text + author */
     .testi-slide-right {
       flex: 1;
-      padding: 44px 44px 40px 40px;
+      padding: 40px 44px 40px 40px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -2094,17 +2201,16 @@
       transition: var(--transition);
     }
 
-    .testi-arrow:hover {
-      border-color: var(--text-dark);
-      background-color: var(--text-dark);
-      color: #fff;
+    .testi-arrow img {
+      width: 14px;
+      height: auto;
+      transition: var(--transition);
     }
 
     /* Peek Card (next review, partially visible, faded) */
     .testi-peek-card {
       flex: 0 0 150px;
       background: #ffffff;
-      border: 1px solid rgba(0, 0, 0, 0.07);
       border-left: none;
       border-radius: 0;
       padding: 48px 20px 40px 20px;
@@ -2197,7 +2303,8 @@
     /* Horizontal divider between rows */
 
     .usp-card:hover {
-      background-color: var(--bg-cream);
+      background-color: #fff;
+      box-shadow: rgba(0, 0, 0, 0.45) 0px 40px 30px -20px;
     }
 
     .usp-icon-wrapper {
@@ -2340,7 +2447,7 @@
     }
 
     .blog-back-text {
-      font-size: 14px;
+      font-size: 18px;
       line-height: 1.8;
       color: #555555;
       font-family: 'Bricolage Grotesque', sans-serif;
@@ -2350,13 +2457,12 @@
       align-self: flex-start;
       background-color: var(--gold-primary);
       color: #ffffff;
-      padding: 12px 28px;
-      font-size: 18px;
+      padding: 14px 22px;
+      font-size: 14px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 1px;
       border: none;
-      border-radius: 4px;
       cursor: pointer;
       transition: var(--transition);
       font-family: 'Bricolage Grotesque', sans-serif;
@@ -2395,10 +2501,6 @@
       background: transparent;
       border: none;
       cursor: pointer;
-      color: #c5a880;
-      /* Tan/Gold color */
-      font-size: 2.8rem;
-      font-weight: 200;
       transition: var(--transition);
       padding: 0 15px;
       display: flex;
@@ -2406,8 +2508,13 @@
       justify-content: center;
     }
 
+    .blog-arrow img {
+      width: 25px;
+      height: auto;
+      transition: var(--transition);
+    }
+
     .blog-arrow:hover {
-      color: var(--navy-deep);
       transform: scale(1.15);
     }
 
@@ -2613,7 +2720,7 @@
        ---------------------------------------------------- */
     .expert-banner {
       position: relative;
-      height: 600px;
+      height: 520px;
       background-size: cover;
       background-position: center;
       display: flex;
@@ -2638,7 +2745,29 @@
       align-items: center;
       justify-content: center;
       z-index: 2;
-      background: linear-gradient(90deg, rgb(208 192 158 / 22%) 0%, #d0c09ea1 28.52%, rgb(208 192 158 / 34%) 56%);
+      background: linear-gradient(90deg, rgb(208 192 158 / 51%) 0%, #d0c09ea1 28.52%, rgb(208 192 158 / 44%) 56%);
+    }
+
+    .expert-banner:before {
+      content: '';
+      background: #d0c09e;
+      width: 50px;
+      height: 100%;
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    .expert-banner:after {
+      content: '';
+      background: #d0c09e;
+      width: 50px;
+      height: 100%;
+      display: block;
+      position: absolute;
+      top: 0;
+      right: 0;
     }
 
     .expert-card-title {
@@ -2705,8 +2834,7 @@
       left: 0;
       right: 0;
       bottom: 0;
-      background-color: #1C1614;
-      opacity: 0.9;
+      background-color: #1c1614f7;
       z-index: -1;
     }
 
@@ -3068,6 +3196,18 @@
       .hero-title-main {
         font-size: 28px;
       }
+
+      .section {
+        padding: 70px 1% 70px 1%;
+      }
+
+      .hero-bottom-bar {
+        padding: 0 1%;
+      }
+
+      .testimonials-section {
+        padding: 70px 1%;
+      }
     }
 
     @media (max-width: 1200px) {
@@ -3087,7 +3227,7 @@
 
     @media (max-width: 992px) {
       .section {
-        padding: 70px 5% 60px 5%;
+        padding: 60px 5% 60px 5%;
       }
 
       .header {
@@ -3229,7 +3369,7 @@
 
       .testi-google-card {
         flex: 0 0 auto;
-        padding: 40px 24px;
+        padding: 0 !important;
       }
 
       .testi-review-card {
@@ -3373,17 +3513,25 @@
       }
 
       .map-floating-badges {
-        position: relative !important;
-        right: auto !important;
-        bottom: auto !important;
-        margin-top: 35px !important;
+        display: none !important;
+      }
+
+      .map-floating-badges.country-panel-visible {
         display: flex !important;
+        position: absolute !important;
+        left: 0 !important;
+        right: 0 !important;
+        top: auto !important;
+        bottom: -70px !important;
+        margin: 0 !important;
         flex-direction: row !important;
         flex-wrap: wrap !important;
         justify-content: center !important;
-        gap: 12px !important;
+        width: 100% !important;
+        gap: 10px !important;
         opacity: 1 !important;
         pointer-events: all !important;
+        z-index: 25 !important;
         transform: none !important;
       }
 
@@ -3477,6 +3625,14 @@
         font-size: 14px !important;
         line-height: 1.6 !important;
         margin-bottom: 20px !important;
+      }
+
+      .expert-banner:before {
+        width: 30px;
+      }
+
+      .expert-banner:after {
+        width: 30px;
       }
     }
 
@@ -3631,8 +3787,8 @@
               <h3>Do you have any project we can help with?</h3>
               <p>With more than 3 decades of experience and in depth knowledge in developing, designing and supplying
                 tents.</p>
-              <a href="#" class="mega-cta-link trigger-inquiry">Inquiry For Customization <i
-                  class="fa-solid fa-arrow-right"></i></a>
+              <a href="#" class="mega-cta-link trigger-inquiry">Inquiry For Customization <img
+                  src="assets/ITM/global-arrow-golden.png" alt="arrow" class="btn-arrow-img"></a>
             </div>
             <div class="mega-cta-right">
               <img src="assets/logos/talukas-logo.png" alt="Taluka's Gold Logo" class="mega-cta-logo">
@@ -3678,7 +3834,9 @@
     <div class="slide" style="background-image: url('assets/6b618ad6c77c683bd2c3d9cf0cc1c69edba2ba87.jpg');"></div>
 
     <div class="hero-bottom-bar">
-      <div class="hero-arrow-btn" id="heroPrev"><i class="fa-solid fa-chevron-left"></i></div>
+      <div class="hero-arrow-btn" id="heroPrev">
+        <img src="assets/ITM/global-arrow-golden.png" alt="Prev" style="transform: rotate(180deg);">
+      </div>
       <div class="hero-bottom-content">
         <div class="hero-text-block">
           <h2 class="hero-title-main">DRAPED IN ELEGANCE, DESIGNED FOR DREAMS</h2>
@@ -3690,7 +3848,9 @@
           <a href="#" class="hero-btn-quote trigger-inquiry">REQUEST QUOTE</a>
         </div>
       </div>
-      <div class="hero-arrow-btn" id="heroNext"><i class="fa-solid fa-chevron-right"></i></div>
+      <div class="hero-arrow-btn" id="heroNext">
+        <img src="assets/ITM/global-arrow-golden.png" alt="Next">
+      </div>
     </div>
   </section>
 
@@ -3807,7 +3967,7 @@
         OUTDOOR &
         INDOOR NEED</h2>
       <p class="text-desc"
-        style="margin: 0 auto 40px auto; max-width: 800px; font-family: 'Bricolage Grotesque', sans-serif;">
+        style="margin: 0 auto 40px auto; max-width: 1200px; font-family: 'Bricolage Grotesque', sans-serif;">
         With more than 3 decades of experience and in depth knowledge in developing, designing and supplying tents. We
         are leading tent manufacturers in Jaipur, Rajasthan. With a focus on the India, UK, USA, Australia, and Canada,
         we are among the top tent producers, exporters, and suppliers globally.
@@ -3925,9 +4085,13 @@
     </div>
 
     <div class="carousel-nav-row">
-      <div class="carousel-chevron" id="catPrev"><i class="fa-solid fa-chevron-left"></i></div>
+      <div class="carousel-chevron" id="catPrev">
+        <img src="assets/ITM/global-arrow-golden.png" alt="Prev" style="transform: rotate(180deg);">
+      </div>
       <button class="btn btn-gold trigger-inquiry" style="border-radius: 0;">View All Categories</button>
-      <div class="carousel-chevron" id="catNext"><i class="fa-solid fa-chevron-right"></i></div>
+      <div class="carousel-chevron" id="catNext">
+        <img src="assets/ITM/global-arrow-golden.png" alt="Next">
+      </div>
     </div>
   </section>
 
@@ -3956,7 +4120,7 @@
   <!-- ----------------------------------------------------
        ACCESSORIES (REDESIGNED FIGMA LAYOUT)
        ---------------------------------------------------- -->
-  <section class="section section-offset" id="accessories">
+  <section class="section" id="accessories">
     <div class="accessories-container">
       <div class="accessories-header">
         <span class="tagline tagline-blue">ACCESSORIES</span>
@@ -3964,7 +4128,7 @@
           TENT
           ACCESSORIES FOR CUSTOMIZED</h2>
         <p class="text-desc"
-          style="margin: 0 auto 40px auto; max-width: 800px; font-family: 'Bricolage Grotesque', sans-serif;">
+          style="margin: 0 auto 40px auto; max-width: 1200px; font-family: 'Bricolage Grotesque', sans-serif;">
           With more than 3 decades of experience and in depth knowledge in developing, designing and supplying tents. We
           are leading tent manufacturers in Jaipur, Rajasthan. With a focus on the India, UK, USA, Australia, and
           Canada, we are among the top tent producers, exporters, and suppliers globally.
@@ -4026,7 +4190,7 @@
   <!-- ----------------------------------------------------
        CRAFTSMANSHIP
        ---------------------------------------------------- */ -->
-  <section class="section" style="padding-left: 0; padding-right: 0;">
+  <section class="section" style="padding-top: 0; padding-bottom: 0; padding-left: 0; padding-right: 0;">
     <div class="crafts-container">
       <div class="crafts-left">
         <span class="tagline" style="color: var(--gold-primary);">Craftsmanship</span>
@@ -4049,13 +4213,13 @@
   <!-- ----------------------------------------------------
        INSTALLATION (BEFORE / AFTER)
        ---------------------------------------------------- -->
-  <section class="section section-offset">
+  <section class="section">
     <div class="installation-header"
       style="text-align: center; margin-bottom: 50px; display: flex; flex-direction: column; align-items: center;">
       <span class="tagline tagline-blue" style="margin-bottom: 12px;">INSTALLATION</span>
       <h2 class="serif-all-caps centered-h2" style="font-size: 2.8rem; margin-bottom: 20px;">BEFORE AFTER ZERO</h2>
       <p class="text-desc"
-        style="margin: 0 auto; max-width: 800px; font-family: 'Bricolage Grotesque', sans-serif; text-align: center;">
+        style="margin: 0 auto; max-width: 1200px; font-family: 'Bricolage Grotesque', sans-serif; text-align: center;">
         With more than 3 decades of experience and in depth knowledge in developing, designing and supplying tents. We
         are leading tent manufacturers in Jaipur, Rajasthan. With a focus on the India, UK, USA, Australia, and Canada,
         we are among the top tent producers, exporters, and suppliers globally.
@@ -4082,8 +4246,9 @@
       <!-- Drag Handle -->
       <div class="ba-slider-handle">
         <div class="ba-slider-button">
-          <i class="fa-solid fa-chevron-left"></i>
-          <i class="fa-solid fa-chevron-right"></i>
+          <img src="assets/ITM/global-arrow-black.png" alt="Prev"
+            style="transform: rotate(180deg); width: 8px; height: auto;">
+          <img src="assets/ITM/global-arrow-black.png" alt="Next" style="width: 8px; height: auto;">
         </div>
       </div>
     </div>
@@ -4093,8 +4258,8 @@
         <h3 class="installation-cta-title">Do you have any project we can help with?</h3>
         <p class="installation-cta-desc">With more than 3 decades of experience and in depth knowledge in developing,
           designing and supplying tents.</p>
-        <a href="#" class="installation-cta-link trigger-inquiry">Inquiry For Customization <i
-            class="fa-solid fa-arrow-right"></i></a>
+        <a href="#" class="installation-cta-link trigger-inquiry">Inquiry For Customization <img
+            src="assets/ITM/global-arrow-golden.png" alt="arrow" class="btn-arrow-img"></a>
       </div>
       <div class="installation-cta-graphic">
         <img src="assets/tent-vector.png" alt="Tent Silhouette" class="cta-tent-vector">
@@ -4105,7 +4270,7 @@
   <!-- ----------------------------------------------------
        LOCATIONS (REDESIGNED)
        ---------------------------------------------------- -->
-  <section class="section" id="locations" style="padding: 100px 5% 100px 5%;">
+  <section class="section" id="locations" style="padding: 0 5% 80px 5%;">
     <!-- Centered Header -->
     <div class="installation-header"
       style="text-align: center; margin-bottom: 60px; display: flex; flex-direction: column; align-items: center;">
@@ -4128,38 +4293,100 @@
         <!-- Map Markers -->
         <div class="map-marker m-canada" data-country="canada">
           <div class="marker-dot"></div>
-          <div class="marker-label">Canada <i class="fa-solid fa-chevron-right"
-              style="font-size: 0.55rem; margin-left: 2px;"></i></div>
+          <div class="marker-label">Canada <img src="assets/ITM/global-arrow-golden.png" alt="arrow"
+              style="width: 8px; height: auto; margin-left: 5px; vertical-align: middle;"></div>
+          <div class="map-floating-badges">
+            <a href="#tents" class="loc-badge-floating">
+              <span>Outdoor Wedding Tents</span>
+              <img src="assets/ITM/global-arrow-golden.png" alt="arrow"
+                style="width: 10px; height: auto; margin-left: 10px;">
+            </a>
+          </div>
         </div>
         <div class="map-marker m-usa" data-country="usa">
           <div class="marker-dot"></div>
-          <div class="marker-label">USA <i class="fa-solid fa-chevron-right"
-              style="font-size: 0.55rem; margin-left: 2px;"></i></div>
+          <div class="marker-label">USA <img src="assets/ITM/global-arrow-golden.png" alt="arrow"
+              style="width: 8px; height: auto; margin-left: 5px; vertical-align: middle;"></div>
+          <div class="map-floating-badges">
+            <a href="#tents" class="loc-badge-floating">
+              <span>Marquee Tents</span>
+              <img src="assets/ITM/global-arrow-golden.png" alt="arrow"
+                style="width: 10px; height: auto; margin-left: 10px;">
+            </a>
+            <a href="#tents" class="loc-badge-floating">
+              <span>Wedding Tent</span>
+              <img src="assets/ITM/global-arrow-golden.png" alt="arrow"
+                style="width: 10px; height: auto; margin-left: 10px;">
+            </a>
+            <a href="#tents" class="loc-badge-floating">
+              <span>Garden Parasols</span>
+              <img src="assets/ITM/global-arrow-golden.png" alt="arrow"
+                style="width: 10px; height: auto; margin-left: 10px;">
+            </a>
+          </div>
         </div>
         <div class="map-marker m-uk" data-country="uk">
           <div class="marker-dot"></div>
-          <div class="marker-label">UK <i class="fa-solid fa-chevron-right"
-              style="font-size: 0.55rem; margin-left: 2px;"></i></div>
+          <div class="marker-label">UK <img src="assets/ITM/global-arrow-golden.png" alt="arrow"
+              style="width: 8px; height: auto; margin-left: 5px; vertical-align: middle;"></div>
+          <div class="map-floating-badges">
+            <a href="#tents" class="loc-badge-floating">
+              <span>Indian Parasols</span>
+              <img src="assets/ITM/global-arrow-golden.png" alt="arrow"
+                style="width: 10px; height: auto; margin-left: 10px;">
+            </a>
+            <a href="#tents" class="loc-badge-floating">
+              <span>Luxury Wedding Tents</span>
+              <img src="assets/ITM/global-arrow-golden.png" alt="arrow"
+                style="width: 10px; height: auto; margin-left: 10px;">
+            </a>
+          </div>
         </div>
         <div class="map-marker m-france" data-country="france">
           <div class="marker-dot"></div>
-          <div class="marker-label">France <i class="fa-solid fa-chevron-right"
-              style="font-size: 0.55rem; margin-left: 2px;"></i></div>
+          <div class="marker-label">France <img src="assets/ITM/global-arrow-golden.png" alt="arrow"
+              style="width: 8px; height: auto; margin-left: 5px; vertical-align: middle;"></div>
+          <div class="map-floating-badges">
+            <a href="#tents" class="loc-badge-floating">
+              <span>Parasols de Jardin</span>
+              <img src="assets/ITM/global-arrow-golden.png" alt="arrow"
+                style="width: 10px; height: auto; margin-left: 10px;">
+            </a>
+          </div>
         </div>
         <div class="map-marker m-uae" data-country="uae">
           <div class="marker-dot"></div>
-          <div class="marker-label">UAE <i class="fa-solid fa-chevron-right"
-              style="font-size: 0.55rem; margin-left: 2px;"></i></div>
+          <div class="marker-label">UAE <img src="assets/ITM/global-arrow-golden.png" alt="arrow"
+              style="width: 8px; height: auto; margin-left: 5px; vertical-align: middle;"></div>
+          <div class="map-floating-badges">
+            <a href="#tents" class="loc-badge-floating">
+              <span>Large Wedding Tents</span>
+              <img src="assets/ITM/global-arrow-golden.png" alt="arrow"
+                style="width: 10px; height: auto; margin-left: 10px;">
+            </a>
+          </div>
         </div>
         <div class="map-marker m-australia" data-country="australia">
           <div class="marker-dot"></div>
-          <div class="marker-label">Australia <i class="fa-solid fa-chevron-right"
-              style="font-size: 0.55rem; margin-left: 2px;"></i></div>
-        </div>
-
-        <!-- Dynamic Country Product Panel (bottom right) -->
-        <div class="map-floating-badges" id="countryBadgesPanel">
-          <!-- Items injected by JS on marker hover -->
+          <div class="marker-label">Australia <img src="assets/ITM/global-arrow-golden.png" alt="arrow"
+              style="width: 8px; height: auto; margin-left: 5px; vertical-align: middle;"></div>
+          <div class="map-floating-badges">
+            <a href="#tents" class="loc-badge-floating">
+              <span>Safari Glamping Tents</span>
+              <img src="assets/ITM/global-arrow-golden.png" alt="arrow"
+                style="width: 10px; height: auto; margin-left: 10px;">
+            </a>
+            <a href="#tents" class="loc-badge-floating">
+              <span>Bell Tents</span>
+              <img src="assets/ITM/global-arrow-golden.png" alt="arrow"
+                style="width: 10px; height: auto; margin-left: 10px;">
+            </a>
+            <a href="#tents" class="loc-badge-floating">
+              <span>Events Tents</span>
+              <img src="assets/ITM/global-arrow-golden.png" alt="arrow"
+                style="width: 10px; height: auto; margin-left: 10px;">
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -4181,17 +4408,21 @@
 
       <!-- Left: Google Rating Card -->
       <div class="testi-google-card">
-        <div class="testi-rating-num">4.7</div>
-        <div class="testi-stars">
-          <i class="fa-solid fa-star"></i>
-          <i class="fa-solid fa-star"></i>
-          <i class="fa-solid fa-star"></i>
-          <i class="fa-solid fa-star"></i>
-          <i class="fa-solid fa-star"></i>
+        <div class="testi-google-top">
+          <div class="testi-rating-num">4.7</div>
+          <div class="testi-stars">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <div class="testi-rating-label">Customer Feedback<br>from Google Reviews</div>
         </div>
-        <div class="testi-rating-label">Customer Feedback<br>from Google Reviews</div>
-        <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google Logo"
-          class="testi-google-logo">
+        <div class="testi-google-bottom">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google Logo"
+            class="testi-google-logo">
+        </div>
       </div>
 
       <!-- Center: Active Review Card -->
@@ -4202,8 +4433,10 @@
           <div class="testi-slide-left">
             <div class="testi-counter">01 <span>/ 05</span></div>
             <div class="testi-nav-btns">
-              <button class="testi-arrow" id="testiPrev"><i class="fa-solid fa-chevron-left"></i></button>
-              <button class="testi-arrow" id="testiNext"><i class="fa-solid fa-chevron-right"></i></button>
+              <button class="testi-arrow" id="testiPrev"><img src="assets/ITM/global-arrow-black.png" alt="Prev"
+                  style="transform: rotate(180deg);"></button>
+              <button class="testi-arrow" id="testiNext"><img src="assets/ITM/global-arrow-black.png"
+                  alt="Next"></button>
             </div>
           </div>
           <div class="testi-slide-right">
@@ -4222,8 +4455,10 @@
           <div class="testi-slide-left">
             <div class="testi-counter">02 <span>/ 05</span></div>
             <div class="testi-nav-btns">
-              <button class="testi-arrow" id="testiPrev2"><i class="fa-solid fa-chevron-left"></i></button>
-              <button class="testi-arrow" id="testiNext2"><i class="fa-solid fa-chevron-right"></i></button>
+              <button class="testi-arrow" id="testiPrev2"><img src="assets/ITM/global-arrow-black.png" alt="Prev"
+                  style="transform: rotate(180deg);"></button>
+              <button class="testi-arrow" id="testiNext2"><img src="assets/ITM/global-arrow-black.png"
+                  alt="Next"></button>
             </div>
           </div>
           <div class="testi-slide-right">
@@ -4241,8 +4476,10 @@
           <div class="testi-slide-left">
             <div class="testi-counter">03 <span>/ 05</span></div>
             <div class="testi-nav-btns">
-              <button class="testi-arrow" id="testiPrev3"><i class="fa-solid fa-chevron-left"></i></button>
-              <button class="testi-arrow" id="testiNext3"><i class="fa-solid fa-chevron-right"></i></button>
+              <button class="testi-arrow" id="testiPrev3"><img src="assets/ITM/global-arrow-black.png" alt="Prev"
+                  style="transform: rotate(180deg);"></button>
+              <button class="testi-arrow" id="testiNext3"><img src="assets/ITM/global-arrow-black.png"
+                  alt="Next"></button>
             </div>
           </div>
           <div class="testi-slide-right">
@@ -4260,8 +4497,10 @@
           <div class="testi-slide-left">
             <div class="testi-counter">04 <span>/ 05</span></div>
             <div class="testi-nav-btns">
-              <button class="testi-arrow" id="testiPrev4"><i class="fa-solid fa-chevron-left"></i></button>
-              <button class="testi-arrow" id="testiNext4"><i class="fa-solid fa-chevron-right"></i></button>
+              <button class="testi-arrow" id="testiPrev4"><img src="assets/ITM/global-arrow-black.png" alt="Prev"
+                  style="transform: rotate(180deg);"></button>
+              <button class="testi-arrow" id="testiNext4"><img src="assets/ITM/global-arrow-black.png"
+                  alt="Next"></button>
             </div>
           </div>
           <div class="testi-slide-right">
@@ -4280,8 +4519,10 @@
           <div class="testi-slide-left">
             <div class="testi-counter">05 <span>/ 05</span></div>
             <div class="testi-nav-btns">
-              <button class="testi-arrow" id="testiPrev5"><i class="fa-solid fa-chevron-left"></i></button>
-              <button class="testi-arrow" id="testiNext5"><i class="fa-solid fa-chevron-right"></i></button>
+              <button class="testi-arrow" id="testiPrev5"><img src="assets/ITM/global-arrow-black.png" alt="Prev"
+                  style="transform: rotate(180deg);"></button>
+              <button class="testi-arrow" id="testiNext5"><img src="assets/ITM/global-arrow-black.png"
+                  alt="Next"></button>
             </div>
           </div>
           <div class="testi-slide-right">
@@ -4314,7 +4555,7 @@
        ---------------------------------------------------- -->
   <section class="section">
     <div class="usp-header">
-      <span class="tagline">USP</span>
+      <span class="tagline tagline-blue">USP</span>
       <h2 class="heading-md">The Difference Behind Every Tent We Create</h2>
       <p class="text-desc">Why premium event planners and luxury resorts select Taluka's for high-end canvas
         architecture.</p>
@@ -4413,9 +4654,9 @@
        ---------------------------------------------------- -->
   <section class="section blog-section" id="blog">
     <div class="blog-header">
-      <span class="tagline">Our Blogs</span>
+      <span class="tagline tagline-blue">Our Blogs</span>
       <h2>Expert Insights From The<br>World Of Tents &amp; Events</h2>
-      <p class="text-desc" style="max-width: 800px; font-family: 'Bricolage Grotesque', sans-serif;">
+      <p class="text-desc" style="max-width: 1200px; font-family: 'Bricolage Grotesque', sans-serif;">
         With more than 3 decades of experience and in depth knowledge in developing, designing and supplying tents. We
         are leading tent manufacturers in Jaipur, Rajasthan. With a focus on the India, UK, USA, Australia, and Canada,
         we are among the top tent producers, exporters, and suppliers globally.
@@ -4523,8 +4764,12 @@
 
     <!-- Centered slider chevron controls -->
     <div class="blog-controls">
-      <button class="blog-arrow" id="blogPrev"><i class="fa-solid fa-angle-left"></i></button>
-      <button class="blog-arrow" id="blogNext"><i class="fa-solid fa-angle-right"></i></button>
+      <button class="blog-arrow" id="blogPrev">
+        <img src="assets/ITM/global-arrow-golden.png" alt="Prev" style="transform: rotate(180deg);">
+      </button>
+      <button class="blog-arrow" id="blogNext">
+        <img src="assets/ITM/global-arrow-golden.png" alt="Next">
+      </button>
     </div>
   </section>
 
@@ -4533,7 +4778,7 @@
        -------------------------------------------------- -->
   <section class="section" style="padding: 60px 0;">
     <div class="gallery-header">
-      <span class="tagline">Gallery</span>
+      <span class="tagline tagline-blue">Gallery</span>
       <h2 class="heading-md">Experience The Magic Through Our Lens</h2>
       <p class="text-desc">Browse photos of finished client projects, custom production setups, and luxury structures in
         action.</p>
@@ -4851,7 +5096,7 @@
         catTrack.style.transition = withTransition ? 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)' : 'none';
 
         if (window.innerWidth > 992) {
-          catTrack.style.transform = `translateX(calc(8vw - ${catIndex * 28}vw))`;
+          catTrack.style.transform = `translateX(calc(14vw - ${catIndex * 24}vw))`;
         } else {
           const panelWidth = catPanels[0].getBoundingClientRect().width;
           catTrack.style.transform = `translateX(-${catIndex * panelWidth}px)`;
@@ -5190,74 +5435,68 @@
       });
 
       // --- COUNTRY MAP MARKER HOVER PANEL ---
-      const countryData = {
-        australia: {
-          links: [
-            { label: 'Safari Glamping Tents', href: '#tents' },
-            { label: 'Bell Tents', href: '#tents' },
-            { label: 'Events Tents', href: '#tents' }
-          ]
-        },
-        usa: {
-          links: [
-            { label: 'Marquee Tents', href: '#tents' },
-            { label: 'Wedding Tent', href: '#tents' },
-            { label: 'Garden Parasols', href: '#tents' }
-          ]
-        },
-        uk: {
-          links: [
-            { label: 'Indian Parasols', href: '#tents' },
-            { label: 'Luxury Wedding Tents', href: '#tents' }
-          ]
-        },
-        canada: {
-          links: [
-            { label: 'Outdoor Wedding Tents', href: '#tents' }
-          ]
-        },
-        uae: {
-          links: [
-            { label: 'Large Wedding Tents', href: '#tents' }
-          ]
-        },
-        france: {
-          links: [
-            { label: 'Parasols de Jardin', href: '#tents' }
-          ]
-        }
-      };
-
-      const badgesPanel = document.getElementById('countryBadgesPanel');
       const mapMarkers = document.querySelectorAll('.map-marker[data-country]');
 
-      function showCountryPanel(country) {
-        const data = countryData[country];
-        if (!data || !badgesPanel) return;
-
-        // Build badge items
-        badgesPanel.innerHTML = data.links.map(link =>
-          `<a href="${link.href}" class="loc-badge-floating">
-            <span>${link.label}</span>
-            <i class="fa-solid fa-chevron-right"></i>
-          </a>`
-        ).join('');
-
-        badgesPanel.classList.add('country-panel-visible');
-      }
-
-      // Switch panel content on marker hover — panel NEVER hides
+      // Switch panel content on marker hover
       mapMarkers.forEach(marker => {
         marker.addEventListener('mouseenter', function () {
-          const country = this.getAttribute('data-country');
-          showCountryPanel(country);
+          // Hide all badge panels
+          document.querySelectorAll('.map-floating-badges').forEach(panel => {
+            panel.classList.remove('country-panel-visible');
+          });
+          // Show this marker's badge panel
+          const myPanel = this.querySelector('.map-floating-badges');
+          if (myPanel) {
+            myPanel.classList.add('country-panel-visible');
+          }
         });
       });
 
       // Show Australia by default on page load
-      showCountryPanel('australia');
+      const defaultPanel = document.querySelector('.m-australia .map-floating-badges');
+      if (defaultPanel) {
+        defaultPanel.classList.add('country-panel-visible');
+      }
 
     });
+  </script>
+  <!-- Code injected by live-server -->
+  <script>
+    // <![CDATA[  <-- For SVG support
+    if ('WebSocket' in window) {
+      (function () {
+        function refreshCSS() {
+          var sheets = [].slice.call(document.getElementsByTagName("link"));
+          var head = document.getElementsByTagName("head")[0];
+          for (var i = 0; i < sheets.length; ++i) {
+            var elem = sheets[i];
+            var parent = elem.parentElement || head;
+            parent.removeChild(elem);
+            var rel = elem.rel;
+            if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+              var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+              elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+            }
+            parent.appendChild(elem);
+          }
+        }
+        var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+        var address = protocol + window.location.host + window.location.pathname + '/ws';
+        var socket = new WebSocket(address);
+        socket.onmessage = function (msg) {
+          if (msg.data == 'reload') window.location.reload();
+          else if (msg.data == 'refreshcss') refreshCSS();
+        };
+        if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+          console.log('Live reload enabled.');
+          sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+        }
+      })();
+    }
+    else {
+      console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+    }
+    // ]]>
   </script>
   <!-- Code injected by live-server -->
   <script>
