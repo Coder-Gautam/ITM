@@ -281,14 +281,10 @@
 
     .logo-container {
       flex-shrink: 0;
-      background: #ffffff;
-      border: 1px solid var(--gold-primary);
       border-radius: 40px;
-      padding: 8px 24px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
       transition: var(--transition);
     }
 
@@ -298,7 +294,7 @@
     }
 
     .logo-img {
-      height: 42px;
+      height: 60px;
       width: auto;
       object-fit: contain;
       transition: var(--transition);
@@ -2687,20 +2683,40 @@
     }
 
     /* ----------------------------------------------------
-       FOOTER
+       FOOTER - REDESIGNED
        ---------------------------------------------------- */
     .footer {
-      background-color: var(--navy-deep);
-      color: var(--text-light);
+      position: relative;
+      background-image: url('assets/Mask group.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      color: #ffffff;
       padding: 80px 5% 30px 5%;
       border-top: 1px solid rgba(255, 255, 255, 0.05);
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #1C1614;
+      opacity: 0.9;
+      z-index: -1;
     }
 
     .footer-grid {
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr 1fr 1fr 1.2fr;
+      grid-template-columns: 1.4fr 0.8fr 1fr 1fr 1.2fr;
       gap: 50px;
       margin-bottom: 60px;
+      position: relative;
+      z-index: 2;
     }
 
     .footer-col {
@@ -2709,134 +2725,233 @@
     }
 
     .footer-logo {
-      height: 50px;
+      height: 60px;
       width: auto;
       object-fit: contain;
-      margin-bottom: 20px;
+      margin-bottom: 25px;
       align-self: flex-start;
+      filter: brightness(0) invert(1);
+      opacity: 0.95;
     }
 
     .footer-about-text {
-      font-size: 18px;
-      color: #94a3b8;
+      font-size: 14.5px;
+      color: #d1d5db;
       line-height: 1.6;
-      margin-bottom: 25px;
+      margin-bottom: 20px;
+      font-weight: 300;
+    }
+
+    .footer-divider {
+      border: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      margin: 20px 0;
+      width: 100%;
     }
 
     .footer-badges {
       display: flex;
       gap: 15px;
-      margin-top: auto;
+      align-items: center;
+      margin-top: 5px;
     }
 
-    .footer-badge {
-      width: 45px;
-      height: 45px;
-      border-radius: 50%;
-      border: 1px solid rgba(197, 168, 128, 0.3);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--gold-primary);
-      background-color: rgba(255, 255, 255, 0.02);
+    .footer-badge-img {
+      width: auto;
+      height: 65px;
+      object-fit: contain;
+      transition: transform 0.3s ease;
+    }
+
+    .footer-badge-img:hover {
+      transform: scale(1.08);
     }
 
     .footer-col-title {
-      font-size: 1.1rem;
-      font-weight: 600;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--text-light);
+      letter-spacing: 1.5px;
+      color: #ffffff;
       margin-bottom: 25px;
-      position: relative;
-      padding-bottom: 8px;
-    }
-
-    .footer-col-title::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 30px;
-      height: 2px;
-      background-color: var(--gold-primary);
     }
 
     .footer-links {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
+      padding: 0;
+    }
+
+    .footer-links li {
+      position: relative;
+      padding-left: 15px;
+      font-size: 15px;
+      line-height: 1.4;
+    }
+
+    .footer-links li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #d1d5db;
+      font-size: 14px;
     }
 
     .footer-link {
-      font-size: 18px;
-      color: #94a3b8;
-      transition: var(--transition);
-      display: inline-flex;
-      align-items: center;
+      color: #d1d5db;
+      transition: all 0.3s ease;
+      display: inline-block;
     }
 
     .footer-link:hover {
-      color: var(--gold-primary);
+      color: #CBAA6A;
       transform: translateX(4px);
     }
 
-    .footer-contact-item {
-      display: flex;
-      gap: 15px;
-      align-items: flex-start;
-      margin-bottom: 20px;
-      font-size: 18px;
-      color: #94a3b8;
+    .footer-address {
+      font-size: 14.5px;
+      color: #d1d5db;
+      line-height: 1.6;
+      margin-bottom: 25px;
+      font-weight: 300;
     }
 
-    .footer-contact-item i {
-      color: var(--gold-primary);
-      font-size: 1rem;
-      margin-top: 3px;
+    .footer-contact-group {
+      margin-bottom: 20px;
+    }
+
+    .footer-contact-title {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #ffffff;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .footer-contact-value {
+      font-size: 15px;
+      color: #d1d5db;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-contact-value:hover {
+      color: #CBAA6A;
+    }
+
+    .footer-follow-title {
+      font-family: 'Lora', serif;
+      font-size: 1.25rem;
+      color: #ffffff;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 25px;
+      margin-bottom: 12px;
+      font-weight: 400 !important;
     }
 
     .footer-socials {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       margin-top: 15px;
     }
 
-    .social-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background-color: rgba(255, 255, 255, 0.05);
-      color: #94a3b8;
+    .social-box {
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 14px;
-      transition: var(--transition);
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background-color: rgba(255, 255, 255, 0.03);
+      transition: all 0.3s ease;
     }
 
-    .social-icon:hover {
-      background-color: var(--gold-primary);
-      color: var(--bg-white);
+    .social-box i {
+      font-size: 16px;
+      color: #ffffff;
+      transition: all 0.3s ease;
+    }
+
+    /* Brand custom colors on hover */
+    .social-box.instagram:hover {
+      border-color: #E1306C;
+    }
+
+    .social-box.instagram:hover i {
+      color: #E1306C;
+    }
+
+    .social-box.facebook:hover {
+      border-color: #1877F2;
+    }
+
+    .social-box.facebook:hover i {
+      color: #1877F2;
+    }
+
+    .social-box.linkedin:hover {
+      border-color: #0A66C2;
+    }
+
+    .social-box.linkedin:hover i {
+      color: #0A66C2;
+    }
+
+    .social-box.whatsapp:hover {
+      border-color: #25D366;
+    }
+
+    .social-box.whatsapp:hover i {
+      color: #25D366;
+    }
+
+    .social-box.pinterest:hover {
+      border-color: #BD081C;
+    }
+
+    .social-box.pinterest:hover i {
+      color: #BD081C;
+    }
+
+    .social-box.youtube:hover {
+      border-color: #FF0000;
+    }
+
+    .social-box.youtube:hover i {
+      color: #FF0000;
+    }
+
+    .social-box:hover {
+      background-color: rgba(255, 255, 255, 0.08);
       transform: translateY(-3px);
     }
 
     .footer-bottom {
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
       padding-top: 30px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 20px;
+      position: relative;
+      z-index: 2;
     }
 
     .copyright {
       font-size: 0.85rem;
-      color: #64748b;
+      color: #94a3b8;
     }
 
     /* ----------------------------------------------------
@@ -3520,7 +3635,7 @@
                   class="fa-solid fa-arrow-right"></i></a>
             </div>
             <div class="mega-cta-right">
-              <img src="assets/Group.png" alt="Taluka's Gold Logo" class="mega-cta-logo">
+              <img src="assets/logos/talukas-logo.png" alt="Taluka's Gold Logo" class="mega-cta-logo">
             </div>
           </div>
         </div>
@@ -3532,7 +3647,7 @@
     <div class="logo-container">
       <a href="#">
         <!-- Display Logo from Assets. Fallback to Text Logo if missing -->
-        <img src="assets/Group.png" alt="Taluka's Logo" class="logo-img"
+        <img src="assets/logos/talukas-logo.png" alt="Taluka's Logo" class="logo-img"
           onerror="this.style.display='none'; document.getElementById('textLogo').style.display='block';">
         <span id="textLogo" class="serif-font"
           style="display:none; font-size: 2rem; color: #c5a880; font-weight: 700; letter-spacing: 2px;">TALUKA'S</span>
@@ -4519,83 +4634,92 @@
     <div class="footer-grid">
       <!-- Col 1 -->
       <div class="footer-col" style="grid-column: span 1.2;">
-        <img src="assets/Group.png" alt="Taluka's Logo" class="footer-logo"
-          onerror="this.style.display='none'; document.getElementById('footerTextLogo').style.display='block';">
-        <h3 id="footerTextLogo" class="serif-font"
-          style="display:none; font-size: 1.8rem; color: #c5a880; margin-bottom: 20px; font-weight:700;">TALUKA'S</h3>
+        <img src="assets/logos/talukas-logo.png" alt="Taluka's Logo" class="footer-logo">
         <p class="footer-about-text">
-          Leading Indian manufacturers, suppliers, and exporters of heavy-duty, artisan handcrafted cotton canvas luxury
-          tents. Serving events, glamping resorts, and premium hotels across USA, UK, and Australia since 1980.
+          With more than 3 decades of experience and in depth knowledge in developing, designing and supplying tents. We
+          are leading tent manufacturers in Jaipur, Rajasthan.
         </p>
+        <hr class="footer-divider">
         <div class="footer-badges">
-          <div class="footer-badge">ISO<br>9001</div>
-          <div class="footer-badge">SINCE<br>1980</div>
-          <div class="footer-badge">HAND<br>MADE</div>
+          <img src="assets/logos/footer-badge (1).png" alt="ISO Certified" class="footer-badge-img">
+          <img src="assets/logos/footer-badge (2).png" alt="Since 1962" class="footer-badge-img">
+          <img src="assets/logos/footer-badge (3).png" alt="Made in Bharat" class="footer-badge-img">
         </div>
       </div>
 
       <!-- Col 2 -->
       <div class="footer-col">
-        <h4 class="footer-col-title">Quick Links</h4>
+        <h4 class="footer-col-title">QUICK LINKS</h4>
         <ul class="footer-links">
-          <li><a href="#about" class="footer-link">About Us</a></li>
-          <li><a href="#tents" class="footer-link">Our Products</a></li>
-          <li><a href="#locations" class="footer-link">Global Delivery</a></li>
-          <li><a href="#blog" class="footer-link">Resources & Blog</a></li>
-          <li><a href="#accessories" class="footer-link">Tent Accessories</a></li>
-          <li><a href="#contact" class="footer-link trigger-inquiry">Contact Us</a></li>
+          <li><a href="#about" class="footer-link">About</a></li>
+          <li><a href="#blog" class="footer-link">Blog</a></li>
+          <li><a href="#gallery" class="footer-link">Gallery</a></li>
+          <li><a href="#faqs" class="footer-link">FAQs</a></li>
+          <li><a href="#disclaimer" class="footer-link">Disclaimer</a></li>
+          <li><a href="#contact" class="footer-link trigger-inquiry">Contact</a></li>
         </ul>
       </div>
 
       <!-- Col 3 -->
       <div class="footer-col">
-        <h4 class="footer-col-title">Products</h4>
+        <h4 class="footer-col-title">PRODUCTS</h4>
         <ul class="footer-links">
-          <li><a href="#tents" class="footer-link">Luxury Tents</a></li>
+          <li><a href="#tents" class="footer-link">Tents</a></li>
           <li><a href="#tents" class="footer-link">Garden Parasols</a></li>
           <li><a href="#tents" class="footer-link">Swiss Cottage Tents</a></li>
-          <li><a href="#tents" class="footer-link">Event Marquees</a></li>
-          <li><a href="#tents" class="footer-link">Mughal Canopies</a></li>
-          <li><a href="#tents" class="footer-link">Safari Glamping Tents</a></li>
+          <li><a href="#tents" class="footer-link">Event Tent</a></li>
+          <li><a href="#tents" class="footer-link">Mughal Tent</a></li>
+          <li><a href="#tents" class="footer-link">Canvas Marquee Tent</a></li>
+          <li><a href="#tents" class="footer-link">Safari Glamping Tent</a></li>
         </ul>
       </div>
 
       <!-- Col 4 -->
       <div class="footer-col">
-        <h4 class="footer-col-title">Accessories</h4>
+        <h4 class="footer-col-title">ACCESSORIES</h4>
         <ul class="footer-links">
-          <li><a href="#accessories" class="footer-link">Artisan Tassels</a></li>
-          <li><a href="#accessories" class="footer-link">Elegant Valances</a></li>
-          <li><a href="#accessories" class="footer-link">Cotton Block Prints</a></li>
-          <li><a href="#accessories" class="footer-link">Organic Dyes</a></li>
-          <li><a href="#accessories" class="footer-link">Carved Finials</a></li>
-          <li><a href="#accessories" class="footer-link">Bamboo Support Frames</a></li>
+          <li><a href="#accessories" class="footer-link">TASSELS</a></li>
+          <li><a href="#accessories" class="footer-link">VALANCES</a></li>
+          <li><a href="#accessories" class="footer-link">FABRIC PRINTS</a></li>
+          <li><a href="#accessories" class="footer-link">FABRIC COLORS</a></li>
+          <li><a href="#accessories" class="footer-link">Borders</a></li>
+          <li><a href="#accessories" class="footer-link">Finials</a></li>
+          <li><a href="#accessories" class="footer-link">Parasol Base</a></li>
+          <li><a href="#accessories" class="footer-link">Parasol Frame</a></li>
         </ul>
       </div>
 
       <!-- Col 5 -->
       <div class="footer-col" style="grid-column: span 1.2;">
-        <h4 class="footer-col-title">Get In Touch</h4>
-        <div class="footer-contact-item">
-          <i class="fa-solid fa-location-dot"></i>
-          <span>Store 127, The Rambagh Palace Hotel, Bhawani Singh Road, Jaipur, Rajasthan, India</span>
-        </div>
-        <div class="footer-contact-item">
-          <i class="fa-solid fa-phone"></i>
-          <span>+91 9799990870</span>
-        </div>
-        <div class="footer-contact-item">
-          <i class="fa-solid fa-envelope"></i>
-          <span>info@indiantentmanufacturer.com</span>
+        <h4 class="footer-col-title">GET IN TOUCH</h4>
+        <p class="footer-address">
+          Store 127, The Rambagh Palace<br>
+          Hotel, Bhawani Singh Road, Jaipur
+        </p>
+
+        <div class="footer-contact-group">
+          <div class="footer-contact-title">
+            <i class="fa-solid fa-phone"></i> CONNECT US
+          </div>
+          <a href="tel:+919799996670" class="footer-contact-value">+91 9799996670</a>
         </div>
 
-        <h4 class="footer-col-title" style="margin-top: 25px; margin-bottom: 15px; padding-bottom: 0;">Follow Us</h4>
+        <div class="footer-contact-group">
+          <div class="footer-contact-title">
+            <i class="fa-regular fa-envelope"></i> MAIL ON
+          </div>
+          <a href="mailto:info@indiantentmanufacturer.com"
+            class="footer-contact-value">info@indiantentmanufacturer.com</a>
+        </div>
+
+        <h5 class="footer-follow-title">FOLLOW</h5>
         <div class="footer-socials">
-          <a href="#" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
-          <a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
-          <a href="#" class="social-icon"><i class="fa-brands fa-pinterest-p"></i></a>
-          <a href="#" class="social-icon"><i class="fa-brands fa-linkedin-in"></i></a>
-          <a href="#" class="social-icon"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" class="social-box instagram" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-box facebook" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="social-box linkedin" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" class="social-box whatsapp" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="#" class="social-box pinterest" title="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+          <a href="#" class="social-box youtube" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
         </div>
       </div>
     </div>
