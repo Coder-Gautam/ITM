@@ -254,7 +254,7 @@
       left: 0;
       width: 100%;
       z-index: 100;
-      padding: 24px 5%;
+      padding: 0 5%;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -309,6 +309,11 @@
       display: flex;
       align-items: center;
       gap: 35px;
+      padding: 24px 0;
+    }
+
+    .header.sticky .nav-group {
+      padding: 0;
     }
 
     .logo-container {
@@ -388,27 +393,51 @@
       position: static;
     }
 
+    /* Invisible hover bridge to prevent menu flickering when moving cursor from nav-link to dropdown */
+    .nav-item-dropdown::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 5%;
+      right: 5%;
+      height: 0px;
+      background: transparent;
+      z-index: 998;
+      display: none;
+      pointer-events: none;
+    }
+
+    .nav-item-dropdown:hover::after {
+      display: block;
+      pointer-events: auto;
+    }
+
     .mega-menu {
       position: absolute;
       top: 100%;
       left: 5%;
       right: 5%;
-      background: #ffffff;
+      background: #F7F4EF;
       border: 1px solid rgba(0, 0, 0, 0.08);
       border-radius: 4px;
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
-      opacity: 0;
       visibility: hidden;
-      transform: translateY(15px);
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(12px);
+      max-height: 0px;
+      /* start at 20px height */
+      transition: transform 0.6s cubic-bezier(0.25, 1, 0.3, 1),
+        max-height 0.6s cubic-bezier(0.25, 1, 0.3, 1),
+        visibility 0s 0.6s;
       z-index: 999;
       overflow: hidden;
     }
 
     .nav-item-dropdown:hover .mega-menu {
-      opacity: 1;
       visibility: visible;
       transform: translateY(0);
+      max-height: 750px;
+      /* expands to actual height content */
+      transition-delay: 0s;
     }
 
     .mega-menu-inner {
@@ -418,8 +447,8 @@
 
     /* Left Tabs */
     .mega-tabs-left {
-      width: 30%;
-      background-color: #FAF8F5;
+      width: 24%;
+      background-color: #F7F4EF;
       display: flex;
       flex-direction: column;
       padding: 40px 0;
@@ -427,9 +456,9 @@
 
     .mega-tab-btn {
       padding: 22px 35px;
-      font-size: 13px;
-      font-weight: 600;
-      color: #4b5563;
+      font-size: 16px;
+      font-weight: 400;
+      color: #575757;
       text-transform: uppercase;
       letter-spacing: 1.5px;
       cursor: pointer;
@@ -445,15 +474,15 @@
     .mega-tab-btn.active {
       color: var(--gold-primary);
       background-color: #ffffff;
-      font-weight: 700;
+      font-weight: 400;
       border-left: 4px solid var(--gold-primary);
     }
 
     /* Right Panels */
     .mega-panels-right {
-      width: 70%;
+      width: 76%;
       padding: 35px;
-      background-color: #ffffff;
+      background-color: #F7F4EF;
       display: flex;
       align-items: center;
     }
@@ -485,33 +514,32 @@
     }
 
     .mega-gallery-item {
-      position: relative;
-      border-radius: 12px;
-      overflow: hidden;
-      height: 230px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
       cursor: pointer;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
-    .mega-gallery-item::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
+    .mega-card-img-wrapper {
       width: 100%;
-      height: 40%;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 100%);
-      z-index: 1;
-      pointer-events: none;
+      height: 100%;
+      max-height: 280px;
+      flex: 1;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--Primary-text, #D0C09E);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      background-color: #ffffff;
+      position: relative;
     }
 
-    .mega-gallery-item:hover {
+    .mega-gallery-item:hover .mega-card-img-wrapper {
       transform: translateY(-5px);
       box-shadow: 0 8px 25px rgba(197, 168, 128, 0.25);
     }
 
-    .mega-gallery-item img {
+    .mega-card-img-wrapper img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -523,26 +551,81 @@
     }
 
     .mega-item-title {
-      position: absolute;
-      bottom: 20px;
-      left: 20px;
-      color: #ffffff;
-      font-size: 15px;
+      margin-top: 10px;
+      color: var(--text-dark, #18171C);
+      font-size: 16px;
       font-weight: 400;
-      font-family: 'Lora', serif;
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
-      z-index: 2;
+      transition: color 0.3s ease;
+      font-family: 'Bricolage Grotesque', sans-serif;
+    }
+
+    .mega-gallery-item:hover .mega-item-title {
+      color: var(--gold-primary, #CBAA6A);
+    }
+
+    /* Locations Hover Overlay */
+    .location-hover-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to top, rgba(18, 20, 43, 0.95) 0%, rgba(18, 20, 43, 0.65) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 24px;
+      gap: 14px;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      z-index: 5;
+    }
+
+    .mega-gallery-item:hover .location-hover-overlay {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .loc-hover-link {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 400;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      transition: color 0.2s ease, transform 0.2s ease;
+      text-align: left;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .loc-hover-link:hover {
+      color: var(--gold-primary, #CBAA6A);
+      transform: translateX(3px);
+    }
+
+    /* Accessories Mega Menu Card Sizing (2 Rows) */
+    .accessories-mega-inner .mega-gallery-item {
+      height: 150px;
+    }
+
+    .accessories-mega-inner .mega-card-img-wrapper {
+      height: 110px;
+      flex: none;
+    }
+
+    .accessories-mega-inner .mega-item-title {
+      font-size: 13px;
+      margin-top: 8px;
     }
 
     @keyframes fadeInMega {
       from {
         opacity: 0;
-        transform: translateY(5px);
       }
 
       to {
         opacity: 1;
-        transform: translateY(0);
       }
     }
 
@@ -551,8 +634,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background-color: #FAF8F5;
-      padding: 24px 35px;
+      background-color: #ffffff;
+      padding: 60px 50px;
       margin: 25px;
       border-radius: 20px;
     }
@@ -562,16 +645,16 @@
     }
 
     .mega-cta-left h3 {
-      font-size: 1.2rem;
-      font-weight: 700;
+      font-size: 26px;
+      font-weight: 400;
       color: var(--navy-deep);
       margin-bottom: 6px;
       font-family: 'Lora', serif;
     }
 
     .mega-cta-left p {
-      font-size: 13px;
-      color: #64748b;
+      font-size: 14px;
+      color: #575757;
       margin-bottom: 12px;
       font-family: 'Bricolage Grotesque', sans-serif;
     }
@@ -596,7 +679,7 @@
     }
 
     .mega-cta-logo {
-      height: 52px;
+      height: 80px;
       width: auto;
       object-fit: contain;
     }
@@ -621,6 +704,10 @@
         height: 280px !important;
       }
 
+      .mega-card-img-wrapper {
+        height: 215px !important;
+      }
+
       .mega-menu-inner {
         min-height: 380px !important;
       }
@@ -633,6 +720,35 @@
       .mega-panels-right {
         width: 68% !important;
         padding: 30px !important;
+      }
+
+      /* Overrides for Locations and Accessories Mega Menus on Laptops */
+      .locations-mega-inner .mega-gallery {
+        grid-template-columns: repeat(6, 1fr) !important;
+        gap: 12px !important;
+      }
+
+      .locations-mega-inner .mega-gallery-item {
+        display: flex !important;
+        height: 220px !important;
+      }
+
+      .locations-mega-inner .mega-card-img-wrapper {
+        height: 160px !important;
+      }
+
+      .accessories-mega-inner .mega-gallery {
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 16px !important;
+      }
+
+      .accessories-mega-inner .mega-gallery-item {
+        display: flex !important;
+        height: 140px !important;
+      }
+
+      .accessories-mega-inner .mega-card-img-wrapper {
+        height: 100px !important;
       }
     }
 
@@ -3708,6 +3824,200 @@
         letter-spacing: 3px !important;
       }
     }
+
+    /* ----------------------------------------------------
+       MOBILE NAVIGATION DRAWER
+       ---------------------------------------------------- */
+    /* Mobile Drawer Overlay Backdrop */
+    .mobile-drawer-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(0, 0, 0, 0.4);
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .mobile-drawer-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Mobile Drawer Menu Panel */
+    .mobile-menu-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 80%;
+      max-width: 380px;
+      height: 100vh;
+      background-color: #F7F4EF;
+      /* Cream brand color */
+      z-index: 1001;
+      box-shadow: -5px 0 25px rgba(0, 0, 0, 0.08);
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      padding: 30px 24px;
+      overflow-y: auto;
+    }
+
+    .mobile-menu-drawer.active {
+      transform: translateX(0);
+    }
+
+    /* Drawer Header */
+    .mobile-drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+    .mobile-drawer-logo {
+      height: 48px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .mobile-drawer-close {
+      font-size: 1.6rem;
+      color: var(--text-dark, #18171C);
+      cursor: pointer;
+      transition: color 0.2s ease;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background-color: rgba(0, 0, 0, 0.03);
+    }
+
+    .mobile-drawer-close:hover {
+      color: var(--gold-primary, #CBAA6A);
+      background-color: rgba(197, 168, 128, 0.1);
+    }
+
+    /* Navigation Links & Accordions */
+    .mobile-drawer-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex-grow: 1;
+    }
+
+    .mobile-nav-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 8px;
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--text-dark, #18171C);
+      text-decoration: none;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .mobile-nav-link:hover {
+      color: var(--gold-primary, #CBAA6A);
+    }
+
+    .mobile-nav-link i {
+      font-size: 0.9rem;
+      color: rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease;
+    }
+
+    .mobile-nav-link.open i {
+      transform: rotate(180deg);
+      color: var(--gold-primary, #CBAA6A);
+    }
+
+    /* Submenus (Accordion Panels) */
+    .mobile-submenu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      background-color: rgba(0, 0, 0, 0.02);
+      border-radius: 4px;
+    }
+
+    .mobile-submenu.open {
+      max-height: 500px;
+      /* arbitrary height to allow expansion */
+      margin: 5px 0 10px 0;
+      padding: 8px 0;
+    }
+
+    .mobile-sub-link {
+      padding: 10px 20px;
+      font-size: 15px;
+      color: #575757;
+      text-decoration: none;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      transition: color 0.2s ease, padding-left 0.2s ease;
+    }
+
+    .mobile-sub-link:hover {
+      color: var(--gold-primary, #CBAA6A);
+      padding-left: 24px;
+    }
+
+    /* Drawer Footer & Socials */
+    .mobile-drawer-footer {
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .mobile-drawer-btn {
+      width: 100%;
+      text-align: center;
+      padding: 14px 20px;
+      background-color: var(--navy-deep, #12142B);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border-radius: 6px;
+      transition: background-color 0.25s ease, transform 0.25s ease;
+      font-family: 'Bricolage Grotesque', sans-serif;
+    }
+
+    .mobile-drawer-btn:hover {
+      background-color: var(--gold-primary, #CBAA6A);
+      transform: translateY(-2px);
+    }
+
+    .mobile-drawer-socials {
+      display: flex;
+      gap: 20px;
+    }
+
+    .mobile-drawer-socials a {
+      color: #575757;
+      font-size: 1.2rem;
+      transition: color 0.2s ease;
+    }
+
+    .mobile-drawer-socials a:hover {
+      color: var(--gold-primary, #CBAA6A);
+    }
   </style>
 </head>
 
@@ -3736,27 +4046,39 @@
               <div class="mega-panel active" id="pane-resort">
                 <div class="mega-gallery cols-6">
                   <div class="mega-gallery-item">
-                    <img src="assets/47bde8d0cf65c90da713203fbd305e7f15e28c25.png" alt="Swiss Cottage">
+                    <div class="mega-card-img-wrapper">
+                      <img src="assets/47bde8d0cf65c90da713203fbd305e7f15e28c25.png" alt="Swiss Cottage">
+                    </div>
                     <div class="mega-item-title">Swiss Cottage</div>
                   </div>
                   <div class="mega-gallery-item">
-                    <img src="assets/22eed9b4bfa8e10afdf56d07b2b929b3c8e67fd7.png" alt="Resort">
+                    <div class="mega-card-img-wrapper">
+                      <img src="assets/22eed9b4bfa8e10afdf56d07b2b929b3c8e67fd7.png" alt="Resort">
+                    </div>
                     <div class="mega-item-title">Resort</div>
                   </div>
                   <div class="mega-gallery-item">
-                    <img src="assets/2afb89816d193df6d0140664323f70e929d02908.png" alt="Bell Tent">
+                    <div class="mega-card-img-wrapper">
+                      <img src="assets/2afb89816d193df6d0140664323f70e929d02908.png" alt="Bell Tent">
+                    </div>
                     <div class="mega-item-title">Bell Tent</div>
                   </div>
                   <div class="mega-gallery-item">
-                    <img src="assets/4b5ce86a598e86b046d17d037594fb79e450cb23.png" alt="Jaigarh">
+                    <div class="mega-card-img-wrapper">
+                      <img src="assets/4b5ce86a598e86b046d17d037594fb79e450cb23.png" alt="Jaigarh">
+                    </div>
                     <div class="mega-item-title">Jaigarh</div>
                   </div>
                   <div class="mega-gallery-item">
-                    <img src="assets/0S5A7357 4.png" alt="Gazebo">
+                    <div class="mega-card-img-wrapper">
+                      <img src="assets/0S5A7357 4.png" alt="Gazebo">
+                    </div>
                     <div class="mega-item-title">Gazebo</div>
                   </div>
                   <div class="mega-gallery-item">
-                    <img src="assets/1e7bb1076b141207ca3656f2cbd5352c9560f94f.png" alt="Safari Glamping">
+                    <div class="mega-card-img-wrapper">
+                      <img src="assets/1e7bb1076b141207ca3656f2cbd5352c9560f94f.png" alt="Safari Glamping">
+                    </div>
                     <div class="mega-item-title">Safari Glamping</div>
                   </div>
                 </div>
@@ -3765,19 +4087,27 @@
               <div class="mega-panel" id="pane-outdoor">
                 <div class="mega-gallery cols-4">
                   <div class="mega-gallery-item">
-                    <img src="assets/6b618ad6c77c683bd2c3d9cf0cc1c69edba2ba87.jpg" alt="Pink Canopy Tents">
+                    <div class="mega-card-img-wrapper">
+                      <img src="assets/6b618ad6c77c683bd2c3d9cf0cc1c69edba2ba87.jpg" alt="Pink Canopy Tents">
+                    </div>
                     <div class="mega-item-title">Pink Canopy Tents</div>
                   </div>
                   <div class="mega-gallery-item">
-                    <img src="assets/tent (1).png" alt="Traditional Bell Tents">
+                    <div class="mega-card-img-wrapper">
+                      <img src="assets/tent (1).png" alt="Traditional Bell Tents">
+                    </div>
                     <div class="mega-item-title">Traditional Bell Tents</div>
                   </div>
                   <div class="mega-gallery-item">
-                    <img src="assets/2afb89816d193df6d0140664323f70e929d02908.png" alt="Bespoke Garden Parasols">
+                    <div class="mega-card-img-wrapper">
+                      <img src="assets/2afb89816d193df6d0140664323f70e929d02908.png" alt="Bespoke Garden Parasols">
+                    </div>
                     <div class="mega-item-title">Bespoke Garden Parasols</div>
                   </div>
                   <div class="mega-gallery-item">
-                    <img src="assets/tent (2).png" alt="Luxury Glamping">
+                    <div class="mega-card-img-wrapper">
+                      <img src="assets/tent (2).png" alt="Luxury Glamping">
+                    </div>
                     <div class="mega-item-title">Luxury Glamping</div>
                   </div>
                 </div>
@@ -3786,19 +4116,27 @@
               <div class="mega-panel" id="pane-event">
                 <div class="mega-gallery cols-4">
                   <div class="mega-gallery-item">
-                    <img src="assets/dce77ea3831e544da054d15445b0d9b21cdfa91f.png" alt="Wedding Tents">
+                    <div class="mega-card-img-wrapper">
+                      <img src="assets/dce77ea3831e544da054d15445b0d9b21cdfa91f.png" alt="Wedding Tents">
+                    </div>
                     <div class="mega-item-title">Wedding Marquees</div>
                   </div>
                   <div class="mega-gallery-item">
-                    <img src="assets/4eeeec9df4df3cce6c55a680330c91ede97998a7.jpg" alt="Event Setup">
+                    <div class="mega-card-img-wrapper">
+                      <img src="assets/4eeeec9df4df3cce6c55a680330c91ede97998a7.jpg" alt="Event Setup">
+                    </div>
                     <div class="mega-item-title">Royal Event Canopies</div>
                   </div>
                   <div class="mega-gallery-item">
-                    <img src="assets/tent (3).png" alt="Mughal Canopies">
+                    <div class="mega-card-img-wrapper">
+                      <img src="assets/tent (3).png" alt="Mughal Canopies">
+                    </div>
                     <div class="mega-item-title">Mughal Canopies</div>
                   </div>
                   <div class="mega-gallery-item">
-                    <img src="assets/5d312e81e30f9d33424bf9e50df8adbfca81efd9.jpg" alt="Bespoke Maharaja Setup">
+                    <div class="mega-card-img-wrapper">
+                      <img src="assets/5d312e81e30f9d33424bf9e50df8adbfca81efd9.jpg" alt="Bespoke Maharaja Setup">
+                    </div>
                     <div class="mega-item-title">Maharaja Setup</div>
                   </div>
                 </div>
@@ -3807,19 +4145,27 @@
               <div class="mega-panel" id="pane-specialty">
                 <div class="mega-gallery cols-4">
                   <div class="mega-gallery-item">
-                    <img src="assets/2afb89816d193df6d0140664323f70e929d02908.png" alt="Bespoke Garden Parasols">
+                    <div class="mega-card-img-wrapper">
+                      <img src="assets/2afb89816d193df6d0140664323f70e929d02908.png" alt="Bespoke Garden Parasols">
+                    </div>
                     <div class="mega-item-title">Garden Parasols</div>
                   </div>
                   <div class="mega-gallery-item">
-                    <img src="assets/tent (3).png" alt="Custom Maharaja Tents">
+                    <div class="mega-card-img-wrapper">
+                      <img src="assets/tent (3).png" alt="Custom Maharaja Tents">
+                    </div>
                     <div class="mega-item-title">Custom Maharaja Tents</div>
                   </div>
                   <div class="mega-gallery-item">
-                    <img src="assets/6b618ad6c77c683bd2c3d9cf0cc1c69edba2ba87.jpg" alt="Bespoke Canopies">
+                    <div class="mega-card-img-wrapper">
+                      <img src="assets/6b618ad6c77c683bd2c3d9cf0cc1c69edba2ba87.jpg" alt="Bespoke Canopies">
+                    </div>
                     <div class="mega-item-title">Bespoke Canopies</div>
                   </div>
                   <div class="mega-gallery-item">
-                    <img src="assets/47bde8d0cf65c90da713203fbd305e7f15e28c25.png" alt="Swiss Cottage Tents">
+                    <div class="mega-card-img-wrapper">
+                      <img src="assets/47bde8d0cf65c90da713203fbd305e7f15e28c25.png" alt="Swiss Cottage Tents">
+                    </div>
                     <div class="mega-item-title">Bespoke Swiss Cottage</div>
                   </div>
                 </div>
@@ -3841,8 +4187,181 @@
           </div>
         </div>
       </div>
-      <a href="#locations" class="nav-link">Locations <i class="fa-solid fa-chevron-down"></i></a>
-      <a href="#accessories" class="nav-link">Accessories <i class="fa-solid fa-chevron-down"></i></a>
+      <div class="nav-item-dropdown">
+        <a href="#locations" class="nav-link">Locations <i class="fa-solid fa-chevron-down"></i></a>
+        <!-- Locations Mega Menu Dropdown -->
+        <div class="mega-menu">
+          <div class="mega-menu-inner locations-mega-inner">
+            <div class="mega-panels-right" style="width: 100%; padding: 35px 50px;">
+              <div class="mega-panel active">
+                <div class="mega-gallery cols-6">
+                  <!-- Australia -->
+                  <div class="mega-gallery-item">
+                    <div class="mega-card-img-wrapper">
+                      <img src="assets/85203644297260e47d30d6f1c71be8a6716ac4a5.png" alt="Australia">
+                      <div class="location-hover-overlay">
+                        <a href="#tents" class="loc-hover-link">Safari Glamping Tents</a>
+                        <a href="#tents" class="loc-hover-link">Bell Tents</a>
+                        <a href="#tents" class="loc-hover-link">Events Tents</a>
+                      </div>
+                    </div>
+                    <div class="mega-item-title">AUSTRALIA</div>
+                  </div>
+                  <!-- USA -->
+                  <div class="mega-gallery-item">
+                    <div class="mega-card-img-wrapper">
+                      <img src="assets/4f3c7ab2a3da4237cd80ad56bfafc7198fbbdb93.png" alt="USA">
+                      <div class="location-hover-overlay">
+                        <a href="#tents" class="loc-hover-link">Marquee Tents</a>
+                        <a href="#tents" class="loc-hover-link">Wedding Tents</a>
+                        <a href="#tents" class="loc-hover-link">Garden Parasols</a>
+                      </div>
+                    </div>
+                    <div class="mega-item-title">USA</div>
+                  </div>
+                  <!-- UK -->
+                  <div class="mega-gallery-item">
+                    <div class="mega-card-img-wrapper">
+                      <img src="assets/a1fa89927e8a0fcbcae6ba45b91182ef0a4bc2ca.png" alt="UK">
+                      <div class="location-hover-overlay">
+                        <a href="#tents" class="loc-hover-link">Indian Parasols</a>
+                        <a href="#tents" class="loc-hover-link">Luxury Wedding Tents</a>
+                      </div>
+                    </div>
+                    <div class="mega-item-title">UK</div>
+                  </div>
+                  <!-- Canada -->
+                  <div class="mega-gallery-item">
+                    <div class="mega-card-img-wrapper">
+                      <img src="assets/c133f5ec93d56e03d4115d9c925093dd01580fd0.png" alt="Canada">
+                      <div class="location-hover-overlay">
+                        <a href="#tents" class="loc-hover-link">Outdoor Wedding Tents</a>
+                      </div>
+                    </div>
+                    <div class="mega-item-title">CANADA</div>
+                  </div>
+                  <!-- UAE -->
+                  <div class="mega-gallery-item">
+                    <div class="mega-card-img-wrapper">
+                      <img src="assets/d64607495e9af23f80605807da11af97723b6e00.png" alt="UAE">
+                      <div class="location-hover-overlay">
+                        <a href="#tents" class="loc-hover-link">Large Wedding Tents</a>
+                      </div>
+                    </div>
+                    <div class="mega-item-title">UAE</div>
+                  </div>
+                  <!-- France -->
+                  <div class="mega-gallery-item">
+                    <div class="mega-card-img-wrapper">
+                      <img src="assets/e41a5fe236de7718200445f36638abefc25346ed.png" alt="France">
+                      <div class="location-hover-overlay">
+                        <a href="#tents" class="loc-hover-link">Parasols de Jardin</a>
+                      </div>
+                    </div>
+                    <div class="mega-item-title">FRANCE</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Bottom CTA Container inside Locations Mega Menu -->
+          <div class="mega-menu-cta">
+            <div class="mega-cta-left">
+              <h3>Do you have any project we can help with?</h3>
+              <p>With more than 3 decades of experience and in depth knowledge in developing, designing and supplying
+                tents.</p>
+              <a href="#" class="mega-cta-link trigger-inquiry">Inquiry For Customization <img
+                  src="assets/ITM/global-arrow-golden.png" alt="arrow" class="btn-arrow-img"></a>
+            </div>
+            <div class="mega-cta-right">
+              <img src="assets/logos/talukas-logo.png" alt="Taluka's Gold Logo" class="mega-cta-logo">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav-item-dropdown">
+        <a href="#accessories" class="nav-link">Accessories <i class="fa-solid fa-chevron-down"></i></a>
+        <!-- Accessories Mega Menu Dropdown -->
+        <div class="mega-menu">
+          <div class="mega-menu-inner accessories-mega-inner">
+            <div class="mega-panels-right" style="width: 100%; padding: 35px 50px;">
+              <div class="mega-panel active">
+                <div class="mega-gallery cols-4">
+                  <!-- Tassels -->
+                  <div class="mega-gallery-item">
+                    <div class="mega-card-img-wrapper">
+                      <img src="assets/image 37.png" alt="Tassels">
+                    </div>
+                    <div class="mega-item-title">TASSELS</div>
+                  </div>
+                  <!-- Valances -->
+                  <div class="mega-gallery-item">
+                    <div class="mega-card-img-wrapper">
+                      <img src="assets/image 37 (1).png" alt="Valances">
+                    </div>
+                    <div class="mega-item-title">VALANCES</div>
+                  </div>
+                  <!-- Fabric Prints -->
+                  <div class="mega-gallery-item">
+                    <div class="mega-card-img-wrapper">
+                      <img src="assets/image 37 (2).png" alt="Fabric Prints">
+                    </div>
+                    <div class="mega-item-title">FABRIC PRINTS</div>
+                  </div>
+                  <!-- Fabric Colors -->
+                  <div class="mega-gallery-item">
+                    <div class="mega-card-img-wrapper">
+                      <img src="assets/image 37 (3).png" alt="Fabric Colors">
+                    </div>
+                    <div class="mega-item-title">FABRIC COLORS</div>
+                  </div>
+                  <!-- Borders -->
+                  <div class="mega-gallery-item">
+                    <div class="mega-card-img-wrapper">
+                      <img src="assets/image 37.png" alt="Borders">
+                    </div>
+                    <div class="mega-item-title">BORDERS</div>
+                  </div>
+                  <!-- Finials -->
+                  <div class="mega-gallery-item">
+                    <div class="mega-card-img-wrapper">
+                      <img src="assets/image 37 (1).png" alt="Finials">
+                    </div>
+                    <div class="mega-item-title">FINIALS</div>
+                  </div>
+                  <!-- Parasol Base -->
+                  <div class="mega-gallery-item">
+                    <div class="mega-card-img-wrapper">
+                      <img src="assets/image 37 (2).png" alt="Parasol Base">
+                    </div>
+                    <div class="mega-item-title">PARASOL BASE</div>
+                  </div>
+                  <!-- Parasol Frame -->
+                  <div class="mega-gallery-item">
+                    <div class="mega-card-img-wrapper">
+                      <img src="assets/image 37 (3).png" alt="Parasol Frame">
+                    </div>
+                    <div class="mega-item-title">PARASOL FRAME</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Bottom CTA Container inside Accessories Mega Menu -->
+          <div class="mega-menu-cta">
+            <div class="mega-cta-left">
+              <h3>Do you have any project we can help with?</h3>
+              <p>With more than 3 decades of experience and in depth knowledge in developing, designing and supplying
+                tents.</p>
+              <a href="#" class="mega-cta-link trigger-inquiry">Inquiry For Customization <img
+                  src="assets/ITM/global-arrow-golden.png" alt="arrow" class="btn-arrow-img"></a>
+            </div>
+            <div class="mega-cta-right">
+              <img src="assets/logos/talukas-logo.png" alt="Taluka's Gold Logo" class="mega-cta-logo">
+            </div>
+          </div>
+        </div>
+      </div>
     </nav>
 
     <div class="logo-container">
@@ -5078,6 +5597,87 @@
   </div>
 
   <!-- ----------------------------------------------------
+       MOBILE NAVIGATION DRAWER
+       ---------------------------------------------------- -->
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-menu-drawer" id="mobileDrawer">
+    <div class="mobile-drawer-header">
+      <img src="assets/logos/talukas-logo.png" alt="Taluka's Logo" class="mobile-drawer-logo">
+      <div class="mobile-drawer-close" id="mobileDrawerClose">
+        <i class="fa-solid fa-xmark"></i>
+      </div>
+    </div>
+
+    <nav class="mobile-drawer-nav">
+      <!-- Accordion Item: Tents -->
+      <div class="mobile-nav-item">
+        <div class="mobile-nav-link has-submenu" data-target="submenu-tents">
+          <span>Tents</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </div>
+        <div class="mobile-submenu" id="submenu-tents">
+          <a href="#tents" class="mobile-sub-link">Resort & Glamping</a>
+          <a href="#tents" class="mobile-sub-link">Outdoor Tents</a>
+          <a href="#tents" class="mobile-sub-link">Event & Wedding</a>
+          <a href="#tents" class="mobile-sub-link">Specialty & Custom Tents</a>
+        </div>
+      </div>
+
+      <!-- Accordion Item: Locations -->
+      <div class="mobile-nav-item">
+        <div class="mobile-nav-link has-submenu" data-target="submenu-locations">
+          <span>Locations</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </div>
+        <div class="mobile-submenu" id="submenu-locations">
+          <a href="#locations" class="mobile-sub-link">Australia</a>
+          <a href="#locations" class="mobile-sub-link">USA</a>
+          <a href="#locations" class="mobile-sub-link">UK</a>
+          <a href="#locations" class="mobile-sub-link">Canada</a>
+          <a href="#locations" class="mobile-sub-link">UAE</a>
+          <a href="#locations" class="mobile-sub-link">France</a>
+        </div>
+      </div>
+
+      <!-- Accordion Item: Accessories -->
+      <div class="mobile-nav-item">
+        <div class="mobile-nav-link has-submenu" data-target="submenu-accessories">
+          <span>Accessories</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </div>
+        <div class="mobile-submenu" id="submenu-accessories">
+          <a href="#accessories" class="mobile-sub-link">Tassels</a>
+          <a href="#accessories" class="mobile-sub-link">Valances</a>
+          <a href="#accessories" class="mobile-sub-link">Fabric Prints</a>
+          <a href="#accessories" class="mobile-sub-link">Fabric Colors</a>
+          <a href="#accessories" class="mobile-sub-link">Borders</a>
+          <a href="#accessories" class="mobile-sub-link">Finials</a>
+          <a href="#accessories" class="mobile-sub-link">Parasol Base</a>
+          <a href="#accessories" class="mobile-sub-link">Parasol Frame</a>
+        </div>
+      </div>
+
+      <!-- Normal Links -->
+      <a href="#about" class="mobile-nav-link">About</a>
+      <a href="#blog" class="mobile-nav-link">Resources</a>
+      <a href="#contact" class="mobile-nav-link trigger-inquiry">Contact us</a>
+    </nav>
+
+    <!-- Bottom CTA & Social Links -->
+    <div class="mobile-drawer-footer">
+      <a href="#" class="mobile-drawer-btn trigger-inquiry">Inquiry For Customization</a>
+      <div class="mobile-drawer-socials">
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overlay Backdrop for Mobile Drawer -->
+  <div class="mobile-drawer-overlay" id="mobileDrawerOverlay"></div>
+
+  <!-- ----------------------------------------------------
        INTERACTIVE JAVASCRIPT
        ---------------------------------------------------- -->
   <script>
@@ -5307,9 +5907,58 @@
         });
       }
 
-      if (mobileMenuBtn) {
+      // --- MOBILE NAVIGATION DRAWER ---
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const mobileDrawerOverlay = document.getElementById('mobileDrawerOverlay');
+      const mobileDrawerClose = document.getElementById('mobileDrawerClose');
+
+      if (mobileMenuBtn && mobileDrawer && mobileDrawerOverlay) {
+        // Open drawer
         mobileMenuBtn.addEventListener('click', function () {
-          inquiryModal.classList.add('active');
+          mobileDrawer.classList.add('active');
+          mobileDrawerOverlay.classList.add('active');
+        });
+
+        // Close drawer
+        function closeDrawer() {
+          mobileDrawer.classList.remove('active');
+          mobileDrawerOverlay.classList.remove('active');
+        }
+
+        if (mobileDrawerClose) {
+          mobileDrawerClose.addEventListener('click', closeDrawer);
+        }
+        mobileDrawerOverlay.addEventListener('click', closeDrawer);
+
+        // Close drawer when any sub-link is clicked
+        const drawerLinks = mobileDrawer.querySelectorAll('.mobile-sub-link, .mobile-nav-link:not(.has-submenu)');
+        drawerLinks.forEach(link => {
+          link.addEventListener('click', closeDrawer);
+        });
+
+        // Accordion Submenu Toggle
+        const accordionLinks = mobileDrawer.querySelectorAll('.mobile-nav-link.has-submenu');
+        accordionLinks.forEach(link => {
+          link.addEventListener('click', function () {
+            const targetId = this.getAttribute('data-target');
+            const submenu = document.getElementById(targetId);
+
+            if (submenu) {
+              const isOpen = submenu.classList.contains('open');
+
+              // Close all other submenus first (optional, makes it cleaner accordion)
+              accordionLinks.forEach(l => {
+                l.classList.remove('open');
+                const sub = document.getElementById(l.getAttribute('data-target'));
+                if (sub) sub.classList.remove('open');
+              });
+
+              if (!isOpen) {
+                this.classList.add('open');
+                submenu.classList.add('open');
+              }
+            }
+          });
         });
       }
 
